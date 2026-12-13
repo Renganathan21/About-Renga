@@ -6,7 +6,6 @@ export interface SiteInfo {
   availabilityStatus: "available" | "busy" | "limited";
   availabilityText: string;
   currentRole: string;
-  yearsExperience: number;
   location: string;
   timezone: string;
 }
@@ -24,11 +23,6 @@ export interface HeroCTA {
   icon: string;
 }
 
-export interface HeroQuickStat {
-  label: string;
-  value: string;
-}
-
 export interface HeroInfo {
   badgeText: string;
   headline: string;
@@ -36,7 +30,6 @@ export interface HeroInfo {
   typingWords: string[];
   profileImage: string;
   ctas: HeroCTA[];
-  quickStats?: HeroQuickStat[];
 }
 
 export interface SEOInfo {
@@ -62,11 +55,6 @@ export interface ThemeConfig {
     mono: string;
   };
   borderRadius?: string;
-  glassmorphism?: {
-    enabled: boolean;
-    opacity: number;
-    blur: number;
-  };
 }
 
 export interface AboutHighlight {
@@ -84,43 +72,6 @@ export interface AboutInfo {
   highlights: AboutHighlight[];
 }
 
-export interface MissionVision {
-  title: string;
-  description: string;
-}
-
-export interface PhilosophyItem {
-  title: string;
-  description: string;
-}
-
-export interface PhilosophyInfo {
-  title: string;
-  items: PhilosophyItem[];
-}
-
-export interface Statistic {
-  label: string;
-  value: string;
-  icon: string;
-}
-
-export interface CurrentlyBuildingItem {
-  name: string;
-  category: string;
-  status: string;
-}
-
-export interface CurrentlyBuilding {
-  title: string;
-  items: CurrentlyBuildingItem[];
-}
-
-export interface CoreValue {
-  title: string;
-  description: string;
-}
-
 export interface SkillsCategory {
   title: string;
   icon: string;
@@ -131,29 +82,6 @@ export interface SkillsInfo {
   title: string;
   subtitle: string;
   categories: SkillsCategory[];
-}
-
-export interface TechnologyStack {
-  title: string;
-  frontend: string[];
-  backend: string[];
-  cloud: string[];
-  ai: string[];
-}
-
-export interface ToolboxItem {
-  name: string;
-  icon: string;
-}
-
-export interface Toolbox {
-  title: string;
-  items: ToolboxItem[];
-}
-
-export interface SkillLevel {
-  name: string;
-  percentage: number;
 }
 
 export interface ServiceItem {
@@ -167,15 +95,8 @@ export interface ServiceItem {
 export interface ServicesInfo {
   title: string;
   subtitle: string;
+  closingNote?: string;
   items: ServiceItem[];
-}
-
-export interface FreelanceInfo {
-  title: string;
-  platforms: string[];
-  availability: string;
-  responseTime: string;
-  services: string[];
 }
 
 export interface WorkProcessStep {
@@ -189,20 +110,9 @@ export interface WorkProcess {
   steps: WorkProcessStep[];
 }
 
-export interface WhyChooseMeItem {
-  title: string;
-  description: string;
-}
-
-export interface WhyChooseMe {
-  title: string;
-  items: WhyChooseMeItem[];
-}
-
 export interface ExperienceItem {
   id: string;
   company: string;
-  companyLogo?: string;
   position: string;
   employmentType: string;
   location: string;
@@ -222,58 +132,6 @@ export interface ExperienceInfo {
   items: ExperienceItem[];
 }
 
-export interface FreelancingInfo {
-  title: string;
-  status: string;
-  description: string;
-  services: string[];
-}
-
-export interface EducationItem {
-  degree: string;
-  institution: string;
-  duration: string;
-  status: string;
-}
-
-export interface EducationInfo {
-  title: string;
-  items: EducationItem[];
-}
-
-export interface CertificationItem {
-  title: string;
-  issuer: string;
-  year: string;
-}
-
-export interface CertificationsInfo {
-  title: string;
-  items: CertificationItem[];
-}
-
-export interface AwardItem {
-  title: string;
-  organization: string;
-  description: string;
-}
-
-export interface AwardsInfo {
-  title: string;
-  items: AwardItem[];
-}
-
-export interface AchievementItem {
-  title: string;
-  description: string;
-  icon: string;
-}
-
-export interface AchievementsInfo {
-  title: string;
-  items: AchievementItem[];
-}
-
 export interface ProjectItem {
   id: string;
   title: string;
@@ -282,11 +140,10 @@ export interface ProjectItem {
   featured?: boolean;
   status: string;
   year?: string;
-  thumbnail: string;
-  gallery?: string[];
   description: string;
   challenge?: string;
   solution?: string;
+  proof?: string[];
   responsibilities?: string[];
   technologies: string[];
   features: string[];
@@ -294,8 +151,22 @@ export interface ProjectItem {
   role?: string;
   github?: string;
   demo?: string;
-  caseStudy?: string;
   color?: string;
+}
+
+export interface SecondaryProjectItem {
+  id: string;
+  title: string;
+  status: string;
+  summary: string;
+  architecture?: {
+    ui: string;
+    api: string;
+    persistence: string;
+  };
+  technologies: string[];
+  demo?: string;
+  github?: string;
 }
 
 export interface ProjectsInfo {
@@ -303,11 +174,8 @@ export interface ProjectsInfo {
   subtitle: string;
   categories: string[];
   featured: ProjectItem[];
-}
-
-export interface ProjectMetrics {
-  title: string;
-  items: { label: string; value: string }[];
+  moreWorkTitle?: string;
+  secondary?: SecondaryProjectItem[];
 }
 
 export interface BookPurchaseLinks {
@@ -323,8 +191,6 @@ export interface BookItem {
   status: string;
   type: string;
   genre: string[];
-  cover: string;
-  banner?: string;
   description: string;
   shortDescription?: string;
   published?: boolean;
@@ -332,7 +198,6 @@ export interface BookItem {
   pages?: number | null;
   language?: string;
   purchaseLinks?: BookPurchaseLinks;
-  gallery?: string[];
   progress?: number;
 }
 
@@ -340,32 +205,6 @@ export interface BooksInfo {
   title: string;
   subtitle: string;
   items: BookItem[];
-}
-
-export interface WritingJourneyItem {
-  year: string;
-  title: string;
-}
-
-export interface WritingJourney {
-  title: string;
-  description: string;
-  timeline: WritingJourneyItem[];
-}
-
-export interface WritingPhilosophy {
-  title: string;
-  items: string[];
-}
-
-export interface FutureBookItem {
-  title: string;
-  status: string;
-}
-
-export interface FutureBooks {
-  title: string;
-  items: FutureBookItem[];
 }
 
 export interface FAQItem {
@@ -398,22 +237,16 @@ export interface ContactInfo {
   title: string;
   subtitle: string;
   email: string;
-  phone?: string;
   location: string;
-  resume: string;
+  timezone?: string;
+  ctaText?: string;
 }
 
 export interface SocialLink {
   platform: string;
   username: string;
   url: string;
-}
-
-export interface CallToAction {
-  title: string;
-  description: string;
-  primaryButton: { text: string; link: string };
-  secondaryButton: { text: string; link: string };
+  icon?: string;
 }
 
 export interface FooterInfo {
@@ -432,50 +265,15 @@ export interface PortfolioData {
   seo: SEOInfo;
   theme: ThemeConfig;
   about: AboutInfo;
-  mission: MissionVision;
-  vision: MissionVision;
-  philosophy: PhilosophyInfo;
-  statistics: Statistic[];
-  currentlyBuilding: CurrentlyBuilding;
-  coreValues: CoreValue[];
-  interests: string[];
-  quote: { text: string; author: string };
   skills: SkillsInfo;
-  technologyStack: TechnologyStack;
-  toolbox: Toolbox;
-  currentlyLearning: { title: string; items: string[] };
-  softSkills: { title: string; items: string[] };
-  languages: { title: string; items: { language: string; level: string }[] };
-  skillLevels: SkillLevel[];
   services: ServicesInfo;
-  freelance: FreelanceInfo;
   workProcess: WorkProcess;
-  whyChooseMe: WhyChooseMe;
-  collaboration: { title: string; items: string[] };
   experience: ExperienceInfo;
-  freelancing: FreelancingInfo;
-  education: EducationInfo;
-  certifications: CertificationsInfo;
-  awards: AwardsInfo;
-  achievements: AchievementsInfo;
-  careerHighlights: { title: string; items: string[] };
   projects: ProjectsInfo;
-  projectMetrics: ProjectMetrics;
   books: BooksInfo;
-  writingJourney: WritingJourney;
-  writingPhilosophy: WritingPhilosophy;
-  genres: string[];
-  futureBooks: FutureBooks;
-  favoriteAuthors: string[];
-  favoriteGenres: string[];
   timeline: TimelineInfo;
-  careerGoals: { title: string; shortTerm: string[]; longTerm: string[] };
-  milestones: { title: string; items: { title: string; completed: boolean }[] };
-  currentlyWorkingOn: { title: string; items: { title: string; category: string; progress: number }[] };
-  futureVision: { title: string; items: string[] };
   contact: ContactInfo;
   socials: SocialLink[];
-  callToAction: CallToAction;
   footer: FooterInfo;
   faq?: FAQInfo;
 }

@@ -8,17 +8,22 @@ interface ContactSectionProps {
   theme: ThemeConfig;
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ contact, socials, theme }) => {
-  const [formState, setFormState] = useState({ name: "", email: "", org: "", message: "" });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  contact,
+  socials,
+}) => {
+  const [formState, setFormState] = useState({
+    name: "",
+    email: "",
+    siteUrl: "",
+    message: "",
+  });
+  const [copied, setCopied] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
 
-  // Keep a digital clock of IST timezone
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      // Format to IST/UTC or local time
       setCurrentTime(
         now.toLocaleTimeString("en-US", {
           hour12: false,
@@ -31,227 +36,234 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ contact, socials
     return () => clearInterval(interval);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message) return;
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
 
-    setIsSubmitting(true);
-    // Simulate teletransmission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      setFormState({ name: "", email: "", org: "", message: "" });
-    }, 1500);
+  const handleOpenEmailDraft = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = formState.name
+      ? `Project inquiry from ${formState.name}`
+      : "Project inquiry";
+    const lines = [
+      formState.name ? `Name: ${formState.name}` : "",
+      formState.email ? `Reply Email: ${formState.email}` : "",
+      formState.siteUrl ? `Existing site / design link: ${formState.siteUrl}` : "",
+      "",
+      formState.message || "Hi Renga Nathan,",
+    ]
+      .filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""))
+      .join("\n");
+
+    const mailtoUrl = `mailto:${contact.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(lines)}`;
+    window.location.href = mailtoUrl;
   };
 
   return (
-    <section id="contact" className="py-24 px-6 relative overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
-      
-      {/* Decorative top grid lines */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-slate-300 dark:via-slate-800 to-transparent" />
-
-      {/* Glow */}
-      <div
-        className="absolute w-[500px] h-[500px] blur-[180px] rounded-full pointer-events-none opacity-[0.08]"
-        style={{
-          background: `radial-gradient(circle, ${theme.primaryColor} 0%, rgba(0,0,0,0) 70%)`,
-          top: "30%",
-          left: "25%",
-        }}
-      />
-
+    <section
+      id="contact"
+      className="py-20 px-6 relative overflow-hidden bg-[#fafafa] dark:bg-zinc-950 transition-colors duration-200"
+    >
       <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest text-indigo-600 dark:text-cyan-400 uppercase mb-2 font-bold">
-            <span>// 09</span>
-            <span>CONTACT PIPELINE</span>
+        <div className="flex flex-col items-start text-left mb-12">
+          <div className="font-mono text-xs tracking-widest text-violet-700 dark:text-violet-400 uppercase mb-2 font-semibold">
+            Contact
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white uppercase font-sans">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 font-sans [text-wrap:balance]">
             {contact.title}
           </h2>
-          <div className="h-[2px] w-20 bg-indigo-600 dark:bg-cyan-400 mt-4 rounded-full" />
+          <div className="h-[2px] w-16 bg-violet-700 dark:bg-violet-400 mt-4 rounded-full" />
         </div>
 
-        {/* Master splits */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Metadata column (Available status clocks) */}
-          <div className="lg:col-span-5 flex flex-col space-y-8 text-left">
-            <div>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white uppercase tracking-tight mb-2">
-                Let's Build Something Together
-              </h3>
-              <p className="text-slate-700 dark:text-slate-400 text-xs sm:text-sm leading-relaxed max-w-md">
-                {contact.subtitle}
-              </p>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Metadata & Direct Email Column */}
+          <div className="md:col-span-5 flex flex-col space-y-6 text-left">
+            <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-md">
+              {contact.subtitle}
+            </p>
 
-            {/* Diagnostics Stats and Availability */}
-            <div className="space-y-4 font-mono text-xs max-w-sm">
-              <div className="p-4 bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-900/80 rounded-lg flex justify-between items-center shadow-2xs dark:shadow-none">
-                <span className="text-slate-500 font-semibold">STATION TIME:</span>
-                <span className="text-indigo-600 dark:text-cyan-400 font-bold">{currentTime} IST</span>
-              </div>
-              <div className="p-4 bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-900/80 rounded-lg flex justify-between items-center shadow-2xs dark:shadow-none">
-                <span className="text-slate-500 font-semibold">RESPONSE WINDOW:</span>
-                <span className="text-slate-900 dark:text-slate-200 font-bold">UNDER 24 HOURS</span>
-              </div>
-              <div className="p-4 bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-900/80 rounded-lg flex justify-between items-center shadow-2xs dark:shadow-none">
-                <span className="text-slate-500 font-semibold">COORDINATES:</span>
-                <span className="text-slate-900 dark:text-slate-200 font-bold">{contact.location ? contact.location.toUpperCase() : "TIRUNELVELI, INDIA"}</span>
-              </div>
-            </div>
-
-            {/* Direct communication options */}
-            <div className="space-y-2 text-xs font-mono">
-              <div className="text-slate-500 uppercase tracking-wider text-[9px] mb-3 font-semibold">Direct Ingress Pipes</div>
-              <a href={`mailto:${contact.email}`} className="flex items-center gap-2.5 text-slate-800 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white transition-colors cursor-pointer font-medium">
-                <LucideIcon name="Mail" size={13} className="text-indigo-600 dark:text-cyan-400" />
-                <span>{contact.email}</span>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={`mailto:${contact.email}?subject=${encodeURIComponent(
+                  "Project inquiry"
+                )}`}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-violet-700 hover:bg-violet-800 text-white dark:bg-violet-500 dark:hover:bg-violet-400 dark:text-zinc-950 font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                <LucideIcon name="Mail" size={14} />
+                <span>Email Me Directly</span>
               </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-mono text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                <LucideIcon name={copied ? "Check" : "Copy"} size={14} />
+                <span>{copied ? "Copied" : "Copy Email"}</span>
+              </button>
             </div>
 
-            {/* Social Network coordinates */}
-            {socials && socials.length > 0 && (
-              <div className="pt-4 border-t border-slate-200 dark:border-slate-900/60 max-w-xs">
-                <div className="text-slate-500 uppercase tracking-wider text-[9px] mb-4 font-mono font-semibold">Coordinate Nodes</div>
-                <div className="flex gap-4">
-                  {socials.map((soc) => {
-                    // Match social icon to lucide icons cleanly
-                    let iconName = soc.icon || "Link";
-                    if (soc.platform.toLowerCase().includes("github")) iconName = "Github";
-                    if (soc.platform.toLowerCase().includes("linkedin")) iconName = "Linkedin";
-                    if (soc.platform.toLowerCase().includes("twitter") || soc.platform.toLowerCase().includes("x")) iconName = "Twitter";
-                    if (soc.platform.toLowerCase().includes("portfolio") || soc.platform.toLowerCase().includes("website") || soc.platform.toLowerCase().includes("globe")) iconName = "Globe";
-                    if (soc.platform.toLowerCase().includes("telegram")) iconName = "Send";
+            <div className="space-y-3 font-mono text-xs max-w-sm pt-2">
+              <div className="p-4 bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-lg flex justify-between items-center">
+                <span className="text-zinc-500 dark:text-zinc-400 font-semibold">
+                  LOCAL TIME:
+                </span>
+                <span className="text-violet-700 dark:text-violet-400 font-bold">
+                  {currentTime} IST
+                </span>
+              </div>
+              <div className="p-4 bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-lg flex justify-between items-center gap-3">
+                <span className="text-zinc-500 dark:text-zinc-400 font-semibold">
+                  LOCATION:
+                </span>
+                <span className="text-zinc-900 dark:text-zinc-100 font-semibold text-right">
+                  {contact.location}
+                </span>
+              </div>
+              <div className="p-4 bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-lg flex justify-between items-center gap-3">
+                <span className="text-zinc-500 dark:text-zinc-400 font-semibold">
+                  EMAIL:
+                </span>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="text-zinc-900 dark:text-zinc-100 hover:text-violet-700 dark:hover:text-violet-400 font-semibold truncate"
+                >
+                  {contact.email}
+                </a>
+              </div>
+            </div>
 
-                    return (
-                      <a
-                        key={soc.platform}
-                        href={soc.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-3 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-900 text-slate-700 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white transition-colors cursor-pointer shadow-2xs dark:shadow-none"
-                        title={soc.platform}
-                      >
-                        <LucideIcon name={iconName} size={15} />
-                      </a>
-                    );
-                  })}
+            {socials && socials.length > 0 && (
+              <div className="pt-2">
+                <div className="text-zinc-500 dark:text-zinc-400 uppercase tracking-wider text-[10px] mb-3 font-mono font-semibold">
+                  Profiles
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {socials.map((soc) => (
+                    <a
+                      key={soc.platform}
+                      href={soc.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:text-violet-700 dark:hover:text-violet-400 font-mono text-xs font-semibold transition-colors"
+                    >
+                      <LucideIcon
+                        name={soc.icon || soc.platform}
+                        size={15}
+                      />
+                      <span>{soc.platform}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
             )}
           </div>
 
-          {/* Right Core animated Form card */}
-          <div className="lg:col-span-7 p-8 rounded-xl border border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-900/20 backdrop-blur-sm relative text-left shadow-sm dark:shadow-none">
-            {submitted ? (
-              <div className="py-16 text-center space-y-6">
-                <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-indigo-50 dark:bg-cyan-500/10 border border-indigo-600 dark:border-cyan-400 text-indigo-600 dark:text-cyan-400 animate-pulse">
-                  <LucideIcon name="Check" size={28} />
-                </div>
-                <div className="space-y-2">
-                  <h3 className="font-mono text-base font-bold text-slate-900 dark:text-white uppercase tracking-widest">
-                    TRANSMISSION ACQUIRED
-                  </h3>
-                  <p className="text-slate-700 dark:text-slate-400 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
-                    The envelope parameters have been cataloged. A. Renganathan will sync with your coordinates in less than 24 hours.
-                  </p>
-                </div>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="px-5 py-2.5 rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-800 dark:text-slate-300 font-mono text-[10px] tracking-wider uppercase cursor-pointer shadow-2xs"
-                >
-                  Initiate Another Sync
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                
-                {/* Form fields */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {/* Name field */}
-                  <div className="space-y-2 text-left">
-                    <label className="block font-mono text-[9px] text-slate-600 dark:text-slate-500 uppercase tracking-wider font-semibold">
-                      Coordinate Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formState.name}
-                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      placeholder="e.g. Elena Vance"
-                      className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-900 rounded-lg focus:border-indigo-600 dark:focus:border-cyan-400/50 text-slate-900 dark:text-slate-200 text-xs focus:outline-none focus:ring-0 transition-all font-mono placeholder-slate-400 dark:placeholder-slate-600 shadow-2xs dark:shadow-none"
-                    />
-                  </div>
-
-                  {/* Email field */}
-                  <div className="space-y-2 text-left">
-                    <label className="block font-mono text-[9px] text-slate-600 dark:text-slate-500 uppercase tracking-wider font-semibold">
-                      Secure Mail Address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formState.email}
-                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      placeholder="e.g. elena@aetherlabs.com"
-                      className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-900 rounded-lg focus:border-indigo-600 dark:focus:border-cyan-400/50 text-slate-900 dark:text-slate-200 text-xs focus:outline-none focus:ring-0 transition-all font-mono placeholder-slate-400 dark:placeholder-slate-600 shadow-2xs dark:shadow-none"
-                    />
-                  </div>
-                </div>
-
-                {/* Organization Field */}
+          {/* Right Brief Composer */}
+          <div className="md:col-span-7 p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-left">
+            <form onSubmit={handleOpenEmailDraft} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-2 text-left">
-                  <label className="block font-mono text-[9px] text-slate-600 dark:text-slate-500 uppercase tracking-wider font-semibold">
-                    Organization / Venture URL
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider font-semibold"
+                  >
+                    Your Name
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
-                    value={formState.org}
-                    onChange={(e) => setFormState({ ...formState, org: e.target.value })}
-                    placeholder="e.g. Aether Labs Corporation"
-                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-900 rounded-lg focus:border-indigo-600 dark:focus:border-cyan-400/50 text-slate-900 dark:text-slate-200 text-xs focus:outline-none focus:ring-0 transition-all font-mono placeholder-slate-400 dark:placeholder-slate-600 shadow-2xs dark:shadow-none"
+                    value={formState.name}
+                    onChange={(e) =>
+                      setFormState({ ...formState, name: e.target.value })
+                    }
+                    placeholder="Your name"
+                    className="w-full px-4 py-3 bg-[#fafafa] dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg focus:border-violet-700 dark:focus:border-violet-400 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-none transition-colors placeholder-zinc-400 dark:placeholder-zinc-600"
                   />
                 </div>
 
-                {/* Message Field */}
                 <div className="space-y-2 text-left">
-                  <label className="block font-mono text-[9px] text-slate-600 dark:text-slate-500 uppercase tracking-wider font-semibold">
-                    Synthesis Parameters / Core Brief *
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider font-semibold"
+                  >
+                    Your Email
                   </label>
-                  <textarea
-                    required
-                    rows={5}
-                    value={formState.message}
-                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    placeholder="Describe your system friction points or literary world outlines..."
-                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-900 rounded-lg focus:border-indigo-600 dark:focus:border-cyan-400/50 text-slate-900 dark:text-slate-200 text-xs focus:outline-none focus:ring-0 transition-all font-mono resize-none leading-relaxed placeholder-slate-400 dark:placeholder-slate-600 shadow-2xs dark:shadow-none"
+                  <input
+                    id="contact-email"
+                    type="email"
+                    value={formState.email}
+                    onChange={(e) =>
+                      setFormState({ ...formState, email: e.target.value })
+                    }
+                    placeholder="you@company.com"
+                    className="w-full px-4 py-3 bg-[#fafafa] dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg focus:border-violet-700 dark:focus:border-violet-400 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-none transition-colors placeholder-zinc-400 dark:placeholder-zinc-600"
                   />
                 </div>
+              </div>
 
-                {/* Submission CTA */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`w-full py-4 rounded-lg font-mono text-xs font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
-                    isSubmitting
-                      ? "bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-500 cursor-wait"
-                      : "bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-200 dark:text-slate-950 shadow-md"
-                  }`}
+              <div className="space-y-2 text-left">
+                <label
+                  htmlFor="contact-site"
+                  className="block font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider font-semibold"
                 >
-                  <LucideIcon name={isSubmitting ? "Activity" : "Send"} size={13} className={isSubmitting ? "animate-spin text-indigo-600 dark:text-cyan-400" : ""} />
-                  <span>{isSubmitting ? "TRANSMITTING SIGNALS..." : (contact.ctaText || "Send Message").toUpperCase()}</span>
-                </button>
+                  Existing Site or Design Link (Optional)
+                </label>
+                <input
+                  id="contact-site"
+                  type="text"
+                  value={formState.siteUrl}
+                  onChange={(e) =>
+                    setFormState({ ...formState, siteUrl: e.target.value })
+                  }
+                  placeholder="https://..."
+                  className="w-full px-4 py-3 bg-[#fafafa] dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg focus:border-violet-700 dark:focus:border-violet-400 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-none transition-colors placeholder-zinc-400 dark:placeholder-zinc-600"
+                />
+              </div>
 
-              </form>
-            )}
+              <div className="space-y-2 text-left">
+                <label
+                  htmlFor="contact-brief"
+                  className="block font-mono text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-wider font-semibold"
+                >
+                  What You Need &amp; Rough Timing *
+                </label>
+                <textarea
+                  id="contact-brief"
+                  required
+                  rows={4}
+                  value={formState.message}
+                  onChange={(e) =>
+                    setFormState({ ...formState, message: e.target.value })
+                  }
+                  placeholder="Share what you need, your rough timing, and any helpful context..."
+                  className="w-full px-4 py-3 bg-[#fafafa] dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg focus:border-violet-700 dark:focus:border-violet-400 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-none transition-colors resize-none leading-relaxed placeholder-zinc-400 dark:placeholder-zinc-600"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-50 dark:hover:bg-zinc-200 dark:text-zinc-950 font-mono text-xs font-bold tracking-widest uppercase transition-colors cursor-pointer flex items-center justify-center gap-2"
+              >
+                <LucideIcon name="Send" size={14} />
+                <span>{contact.ctaText || "Open Email Draft"}</span>
+              </button>
+
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                Opens your default email client addressed to{" "}
+                <span className="font-mono">{contact.email}</span>.
+              </p>
+            </form>
           </div>
-
         </div>
-
       </div>
     </section>
   );

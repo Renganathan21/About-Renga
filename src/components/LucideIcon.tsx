@@ -4,6 +4,7 @@ import {
   Book,
   Cpu,
   Code,
+  Code2,
   Award,
   Users,
   Sparkles,
@@ -13,6 +14,7 @@ import {
   Shield,
   Command,
   Layers,
+  Layout,
   Zap,
   Mail,
   Phone,
@@ -21,7 +23,6 @@ import {
   ExternalLink,
   Github,
   Linkedin,
-  Twitter,
   Compass,
   MessageSquare,
   Plus,
@@ -49,7 +50,22 @@ import {
   BookMarked,
   Info,
   Sun,
-  Moon
+  Moon,
+  House,
+  User,
+  FolderKanban,
+  Monitor,
+  Server,
+  Bot,
+  Palette,
+  Settings,
+  GraduationCap,
+  Building2,
+  ArrowRight,
+  ArrowUpRight,
+  Copy,
+  Menu,
+  X,
 } from "lucide-react";
 
 const iconMap: Record<string, React.ComponentType<any>> = {
@@ -57,6 +73,7 @@ const iconMap: Record<string, React.ComponentType<any>> = {
   Book,
   Cpu,
   Code,
+  Code2,
   Award,
   Users,
   Sparkles,
@@ -66,6 +83,7 @@ const iconMap: Record<string, React.ComponentType<any>> = {
   Shield,
   Command,
   Layers,
+  Layout,
   Zap,
   Mail,
   Phone,
@@ -74,7 +92,6 @@ const iconMap: Record<string, React.ComponentType<any>> = {
   ExternalLink,
   Github,
   Linkedin,
-  Twitter,
   Compass,
   MessageSquare,
   Plus,
@@ -102,7 +119,22 @@ const iconMap: Record<string, React.ComponentType<any>> = {
   BookMarked,
   Info,
   Sun,
-  Moon
+  Moon,
+  House,
+  User,
+  FolderKanban,
+  Monitor,
+  Server,
+  Bot,
+  Palette,
+  Settings,
+  GraduationCap,
+  Building2,
+  ArrowRight,
+  ArrowUpRight,
+  Copy,
+  Menu,
+  X,
 };
 
 interface LucideIconProps {
@@ -118,12 +150,18 @@ export const LucideIcon: React.FC<LucideIconProps> = ({
   size = 20,
   strokeWidth = 2,
 }) => {
-  // Normalize key name (match uppercase/lowercase differences)
   const normalizedKey = Object.keys(iconMap).find(
     (key) => key.toLowerCase() === name.toLowerCase()
   );
 
   const IconComponent = normalizedKey ? iconMap[normalizedKey] : Info;
 
-  return <IconComponent className={className} size={size} strokeWidth={strokeWidth} />;
+  return (
+    <IconComponent
+      className={className}
+      size={size}
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
+    />
+  );
 };

@@ -5,812 +5,751 @@ const currentExperience = getExperienceDetails();
 
 export const defaultPortfolio: PortfolioData = {
   site: {
-    title: "A. Renganathan",
-    subtitle: "Frontend Engineer • Product Thinker • Author",
-    logoText: "A. RENGANATHAN",
+    title: "Renga Nathan | Full-Stack & AI Developer",
+    subtitle: "Full-Stack & AI Developer • Product Thinker • Author",
+    logoText: "RENGA NATHAN",
     resumeUrl: "/resume.pdf",
     availabilityStatus: "available",
-    availabilityText: "AVAILABLE FOR FREELANCE, PRODUCT CONSULTING & CREATIVE COLLABORATIONS",
-    currentRole: "Frontend Developer",
-    yearsExperience: currentExperience.years,
+    availabilityText: "AVAILABLE FOR FREELANCE PROJECTS",
+    currentRole: "Lead Frontend Engineer & Full-Stack Developer",
     location: "Tirunelveli, Tamil Nadu, India",
-    timezone: "IST (UTC+5:30)"
+    timezone: "IST (UTC+5:30)",
   },
 
   navigation: [
-    {
-      label: "Home",
-      href: "#home",
-      icon: "House"
-    },
-    {
-      label: "About",
-      href: "#about",
-      icon: "User"
-    },
-    {
-      label: "Experience",
-      href: "#experience",
-      icon: "Briefcase"
-    },
-    {
-      label: "Projects",
-      href: "#projects",
-      icon: "FolderKanban"
-    },
-    {
-      label: "Books",
-      href: "#books",
-      icon: "BookOpen"
-    },
-    {
-      label: "Services",
-      href: "#services",
-      icon: "Sparkles"
-    },
-    {
-      label: "Skills",
-      href: "#skills",
-      icon: "Code2"
-    },
-    {
-      label: "Timeline",
-      href: "#timeline",
-      icon: "Clock"
-    },
-    {
-      label: "Contact",
-      href: "#contact",
-      icon: "Mail"
-    }
+    { label: "Services", href: "#services", icon: "Sparkles" },
+    { label: "Work", href: "#projects", icon: "FolderKanban" },
+    { label: "About", href: "#about", icon: "User" },
+    { label: "Experience", href: "#experience", icon: "Briefcase" },
+    { label: "Books", href: "#books", icon: "BookOpen" },
+    { label: "Contact", href: "#contact", icon: "Mail" },
   ],
 
   hero: {
-    badgeText: "AVAILABLE FOR FREELANCE PROJECTS, PRODUCT CONSULTING & CREATIVE COLLABORATIONS",
-    headline: "Building Digital Products Through Engineering, Creativity & Storytelling.",
-    subheadline: "I'm A. Renganathan, a Frontend Engineer specializing in React.js and enterprise web applications. Alongside software development, I explore product thinking, AI-powered experiences, and fiction writing to create meaningful digital solutions.",
+    badgeText: "Renga Nathan · Full-Stack & AI Developer",
+    headline: "Websites, web apps, and AI workflows built around how you work.",
+    subheadline:
+      "I work directly with clients to understand the problem, design the right solution, and lead delivery. I also take on focused React builds, from a single landing page to a complex form or dashboard.",
     typingWords: [
-      "Frontend Engineer",
-      "React.js Developer",
+      "Full-Stack Developer",
+      "React & TypeScript Engineer",
+      "Technical Team Lead",
+      "AI Workflow Builder",
       "Product Thinker",
       "Published Author",
-      "Creative Consultant",
-      "UI/UX Enthusiast",
-      "AI Explorer"
     ],
-    profileImage: "https://avatars.githubusercontent.com/u/114427016?s=400&u=e672de3a4ec8cb0848bac902c8d837c44df84669&v=4",
+    profileImage:
+      "https://avatars.githubusercontent.com/u/114427016?s=400&u=e672de3a4ec8cb0848bac902c8d837c44df84669&v=4",
     ctas: [
       {
-        label: "Hire Me",
+        label: "Discuss a project",
         href: "#contact",
         type: "primary",
-        icon: "ArrowRight"
+        icon: "ArrowRight",
       },
       {
-        label: "View Projects",
+        label: "See selected work",
         href: "#projects",
         type: "secondary",
-        icon: "FolderKanban"
+        icon: "FolderKanban",
       },
       {
         label: "Explore My Books",
         href: "#books",
         type: "accent",
-        icon: "BookOpen"
-      }
+        icon: "BookOpen",
+      },
     ],
-    quickStats: [
-      {
-        label: "Experience",
-        value: currentExperience.displayYears
-      },
-      {
-        label: "Projects",
-        value: "20+"
-      },
-      {
-        label: "Published Books",
-        value: "1"
-      },
-      {
-        label: "Books In Progress",
-        value: "2"
-      }
-    ]
   },
 
   seo: {
-    title: "A. Renganathan | Frontend Engineer | Product Thinker | Author",
-    description: "Official portfolio of A. Renganathan. Frontend Engineer specializing in React.js, enterprise applications, UI/UX, product development, creative consulting and storytelling.",
+    title: "Renga Nathan | Full-Stack & AI Developer",
+    description:
+      "Renga Nathan builds responsive websites, full-stack web apps, and AI-assisted workflows. View selected work or get in touch about a freelance project.",
     keywords: [
+      "Renga Nathan",
+      "Full-Stack Developer",
       "React Developer",
-      "Frontend Engineer",
-      "React JS",
-      "JavaScript",
       "TypeScript",
-      "Next.js",
-      "Enterprise Applications",
-      "Portfolio",
-      "UI UX",
-      "Product Development",
-      "Software Engineer",
+      "Frontend Engineer",
+      "AI Workflows",
+      "Web Applications",
       "Author",
-      "Creative Consultant",
-      "Story Writer",
-      "AI"
-    ]
+    ],
   },
 
   theme: {
-    primaryColor: "#6C63FF",
-    secondaryColor: "#00D4FF",
-    accentColor: "#FFB800",
-    backgroundColor: "#050816",
+    primaryColor: "#6D28D9",
+    secondaryColor: "#0EA5E9",
+    accentColor: "#D97706",
+    backgroundColor: "#09090b",
     cardBackgroundColor: "#111827",
     textColor: "#FFFFFF",
-    textSecondaryColor: "#BFC8D6",
-    gradientStart: "#6C63FF",
-    gradientEnd: "#00D4FF",
-    noiseOpacity: 0.03,
+    textSecondaryColor: "#CBD5E1",
+    gradientStart: "#6D28D9",
+    gradientEnd: "#0EA5E9",
+    noiseOpacity: 0.02,
     fonts: {
-      heading: "Sora",
-      body: "Inter",
-      mono: "JetBrains Mono"
+      heading: "Plus Jakarta Sans",
+      body: "Plus Jakarta Sans",
+      mono: "JetBrains Mono",
     },
-    borderRadius: "20px",
-    glassmorphism: {
-      enabled: true,
-      opacity: 0.08,
-      blur: 20
-    }
+    borderRadius: "16px",
   },
-
-  about: {
-    title: "About Me",
-    subtitle: "Engineering Ideas. Designing Experiences. Writing Stories.",
-    introduction: "I'm A. Renganathan, a Frontend Engineer specializing in React.js and enterprise software development. I enjoy solving complex business problems through scalable frontend architecture while continuously exploring product design, artificial intelligence, and creative storytelling.",
-    description: [
-      "Over the past few years, I've worked on enterprise applications where performance, maintainability, and user experience are equally important. Every feature I build focuses on solving real business problems while delivering a seamless experience.",
-      "Outside my professional work, I love building side projects, experimenting with AI, designing startup ideas, and writing novels. I believe engineering and creativity complement each other, enabling the creation of products that people genuinely enjoy.",
-      "Whether it's developing enterprise software, planning an MVP, or writing a science fiction novel, my approach remains the same—understand the problem deeply, simplify complexity, and build something meaningful."
-    ],
-    profileImage: "https://avatars.githubusercontent.com/u/114427016?s=400&u=e672de3a4ec8cb0848bac902c8d837c44df84669&v=4",
-    highlights: [
-      {
-        title: "Enterprise Frontend Development",
-        description: "Building scalable React.js applications for enterprise businesses.",
-        icon: "Building2"
-      },
-      {
-        title: "Product Thinking",
-        description: "Transforming ideas into practical and scalable digital products.",
-        icon: "Lightbulb"
-      },
-      {
-        title: "Creative Writing",
-        description: "Published author exploring emotional and science-fiction storytelling.",
-        icon: "BookOpen"
-      },
-      {
-        title: "AI Exploration",
-        description: "Building AI-powered experiences using modern LLM technologies.",
-        icon: "Bot"
-      }
-    ]
-  },
-
-  mission: {
-    title: "Mission",
-    description: "To build software that solves meaningful problems while delivering elegant user experiences. I strive to combine engineering, creativity, and product thinking to create digital solutions that leave a lasting impact."
-  },
-
-  vision: {
-    title: "Vision",
-    description: "To become a globally recognized technology creator who bridges software engineering, product innovation, and storytelling—building products and stories that inspire people."
-  },
-
-  philosophy: {
-    title: "My Philosophy",
-    items: [
-      {
-        title: "Understand Before Building",
-        description: "Every successful product begins by understanding the user's real problem."
-      },
-      {
-        title: "Keep It Simple",
-        description: "Simple experiences often require the deepest engineering."
-      },
-      {
-        title: "Never Stop Learning",
-        description: "Technology evolves every day, and so should we."
-      },
-      {
-        title: "Creativity Has No Boundaries",
-        description: "Great ideas can emerge from software, books, movies, or everyday conversations."
-      },
-      {
-        title: "Quality Over Quantity",
-        description: "I'd rather build one exceptional product than ten average ones."
-      }
-    ]
-  },
-
-  statistics: [
-    {
-      label: "Years of Experience",
-      value: currentExperience.displayPlus,
-      icon: "Briefcase"
-    },
-    {
-      label: "Projects Completed",
-      value: "20+",
-      icon: "FolderKanban"
-    },
-    {
-      label: "Enterprise Products",
-      value: "Multiple",
-      icon: "Building2"
-    },
-    {
-      label: "Technologies",
-      value: "25+",
-      icon: "Code2"
-    },
-    {
-      label: "Published Books",
-      value: "1",
-      icon: "BookOpen"
-    },
-    {
-      label: "Upcoming Books",
-      value: "2",
-      icon: "PenTool"
-    }
-  ],
-
-  currentlyBuilding: {
-    title: "Currently Building",
-    items: [
-      {
-        name: "Soulstone",
-        category: "Science Fantasy Novel",
-        status: "Writing"
-      },
-      {
-        name: "When We Meet Again - Sequel",
-        category: "Novel",
-        status: "Planning"
-      },
-      {
-        name: "Node Hub",
-        category: "Product Idea",
-        status: "Research & Design"
-      },
-      {
-        name: "Enterprise React Applications",
-        category: "Professional Work",
-        status: "Active Development"
-      }
-    ]
-  },
-
-  coreValues: [
-    {
-      title: "Integrity",
-      description: "Deliver honest work with long-term maintainability."
-    },
-    {
-      title: "Innovation",
-      description: "Think beyond conventional solutions."
-    },
-    {
-      title: "Ownership",
-      description: "Treat every project as if it were my own."
-    },
-    {
-      title: "Collaboration",
-      description: "Great products are built by great teams."
-    },
-    {
-      title: "Continuous Learning",
-      description: "Learning never stops in technology."
-    },
-    {
-      title: "Creativity",
-      description: "Creativity belongs in engineering as much as it does in storytelling."
-    }
-  ],
-
-  interests: [
-    "Frontend Engineering",
-    "React.js",
-    "Artificial Intelligence",
-    "Product Management",
-    "User Experience",
-    "Creative Writing",
-    "Science Fiction",
-    "Startup Ideas",
-    "Software Architecture",
-    "Technology"
-  ],
-
-  quote: {
-    text: "Technology builds products. Creativity gives them purpose.",
-    author: "A. Renganathan"
-  },
-
-  skills: {
-    title: "Skills",
-    subtitle: "Technologies and tools I use to build modern digital experiences.",
-    categories: [
-      {
-        title: "Frontend",
-        icon: "Monitor",
-        skills: [
-          "React.js",
-          "Next.js",
-          "JavaScript (ES6+)",
-          "TypeScript",
-          "HTML5",
-          "CSS3",
-          "Tailwind CSS",
-          "Bootstrap",
-          "Material UI",
-          "PrimeReact",
-          "ShadCN UI",
-          "Redux Toolkit",
-          "Context API",
-          "Valtio",
-          "Framer Motion",
-          "React Router",
-          "Formik",
-          "Yup",
-          "React Hook Form"
-        ]
-      },
-      {
-        title: "Backend",
-        icon: "Server",
-        skills: [
-          "Node.js",
-          "Express.js",
-          "REST API",
-          "GraphQL",
-          "Firebase",
-          "MongoDB",
-          "SQL",
-          "Azure Storage"
-        ]
-      },
-      {
-        title: "AI & Automation",
-        icon: "Bot",
-        skills: [
-          "OpenAI API",
-          "Google Gemini API",
-          "Dialogflow",
-          "Prompt Engineering",
-          "AI Chatbots",
-          "Generative AI",
-          "LLM Integration"
-        ]
-      },
-      {
-        title: "UI / UX",
-        icon: "Palette",
-        skills: [
-          "Responsive Design",
-          "Accessibility",
-          "Design Systems",
-          "Component Architecture",
-          "Wireframing",
-          "Micro Interactions",
-          "Glassmorphism",
-          "Dark UI",
-          "Animation Design"
-        ]
-      },
-      {
-        title: "DevOps & Tools",
-        icon: "Settings",
-        skills: [
-          "Git",
-          "GitHub",
-          "Docker",
-          "Vite",
-          "Webpack",
-          "Babel",
-          "NPM",
-          "Postman",
-          "VS Code"
-        ]
-      }
-    ]
-  },
-
-  technologyStack: {
-    title: "Technology Stack",
-    frontend: [
-      "React.js",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "Bootstrap",
-      "Material UI",
-      "PrimeReact",
-      "Framer Motion"
-    ],
-    backend: [
-      "Node.js",
-      "Express.js",
-      "Firebase",
-      "MongoDB",
-      "SQL",
-      "REST API",
-      "GraphQL"
-    ],
-    cloud: [
-      "Azure Storage",
-      "Firebase Hosting",
-      "Netlify",
-      "Vercel",
-      "Render"
-    ],
-    ai: [
-      "OpenAI",
-      "Gemini",
-      "Dialogflow",
-      "Prompt Engineering"
-    ]
-  },
-
-  toolbox: {
-    title: "Favorite Tools",
-    items: [
-      {
-        name: "Visual Studio Code",
-        icon: "Laptop"
-      },
-      {
-        name: "GitHub",
-        icon: "Github"
-      },
-      {
-        name: "Figma",
-        icon: "Palette"
-      },
-      {
-        name: "Docker",
-        icon: "Cpu"
-      },
-      {
-        name: "Postman",
-        icon: "Globe"
-      },
-      {
-        name: "Chrome DevTools",
-        icon: "Chrome"
-      }
-    ]
-  },
-
-  currentlyLearning: {
-    title: "Currently Learning",
-    items: [
-      "Advanced System Design",
-      "Product Management",
-      "Three.js",
-      "Motion Design",
-      "Artificial Intelligence",
-      "Next.js Advanced Patterns",
-      "Cloud Architecture",
-      "Scalable Frontend Architecture"
-    ]
-  },
-
-  softSkills: {
-    title: "Professional Strengths",
-    items: [
-      "Problem Solving",
-      "Product Thinking",
-      "Communication",
-      "Leadership",
-      "Creative Thinking",
-      "Analytical Mindset",
-      "Adaptability",
-      "Team Collaboration",
-      "Mentoring",
-      "Time Management"
-    ]
-  },
-
-  languages: {
-    title: "Languages",
-    items: [
-      {
-        language: "English",
-        level: "Professional"
-      },
-      {
-        language: "Tamil",
-        level: "Native"
-      }
-    ]
-  },
-
-  skillLevels: [
-    {
-      name: "React.js",
-      percentage: 95
-    },
-    {
-      name: "JavaScript",
-      percentage: 93
-    },
-    {
-      name: "TypeScript",
-      percentage: 88
-    },
-    {
-      name: "HTML & CSS",
-      percentage: 95
-    },
-    {
-      name: "UI Engineering",
-      percentage: 94
-    },
-    {
-      name: "Frontend Architecture",
-      percentage: 90
-    },
-    {
-      name: "Node.js",
-      percentage: 82
-    },
-    {
-      name: "MongoDB",
-      percentage: 80
-    },
-    {
-      name: "Firebase",
-      percentage: 88
-    },
-    {
-      name: "Prompt Engineering",
-      percentage: 92
-    },
-    {
-      name: "Product Thinking",
-      percentage: 90
-    },
-    {
-      name: "Creative Writing",
-      percentage: 95
-    }
-  ],
 
   services: {
     title: "Services",
-    subtitle: "Helping startups, businesses and creators build better digital experiences.",
+    subtitle: "What I build for clients, founders, and teams.",
+    closingNote: "Start with one page, one feature, or one workflow.",
     items: [
       {
-        id: "react-development",
-        title: "React.js Development",
-        icon: "Code2",
-        description: "Develop scalable, responsive and high-performance React.js applications with reusable component architecture.",
+        id: "websites-react-frontend",
+        title: "Websites & React frontend",
+        icon: "Layout",
+        description:
+          "Landing pages, business websites, and focused React improvements. I can build from your design, test it on mobile, and hand it over.",
         features: [
-          "Enterprise Dashboards",
-          "Admin Panels",
-          "SPA Development",
-          "Responsive UI",
-          "API Integration",
-          "State Management"
-        ]
+          "Landing Pages & Company Sites",
+          "React Component Refactors",
+          "Mobile Responsive Testing",
+          "Clean Code Handoff",
+        ],
       },
       {
-        id: "frontend-engineering",
-        title: "Frontend Engineering",
-        icon: "Monitor",
-        description: "Modern frontend development focused on performance, scalability and maintainability.",
+        id: "full-stack-web-apps",
+        title: "Full-stack web apps",
+        icon: "Layers",
+        description:
+          "Dashboards, internal tools, and workflows that connect the UI to your APIs and data.",
         features: [
-          "Reusable Components",
-          "Performance Optimization",
-          "Code Splitting",
-          "Lazy Loading",
-          "Accessibility",
-          "Responsive Design"
-        ]
+          "Client & Internal Dashboards",
+          "Schema-Driven Dynamic Forms",
+          "REST API & Database Integration",
+          "Role-Based User Flows",
+        ],
+      },
+      {
+        id: "ai-integration-automation",
+        title: "AI integration & automation",
+        icon: "Bot",
+        description:
+          "AI-assisted features and workflow prototypes. Start with one task, agree on what a useful result looks like, and test it before expanding.",
+        features: [
+          "LLM Feature Integration",
+          "Guided Prompt Interfaces",
+          "Workflow Prototypes",
+          "Scoped Validation First",
+        ],
       },
       {
         id: "ui-ux",
         title: "UI / UX Design",
         icon: "Palette",
-        description: "Beautiful, user-friendly interfaces designed with usability and business goals in mind.",
+        description:
+          "Clear, usable interfaces designed around real user workflows and business goals.",
         features: [
-          "Dashboard Design",
-          "Landing Pages",
+          "Dashboard Layouts",
           "Design Systems",
-          "Wireframes",
           "Interactive Prototypes",
-          "Animations"
-        ]
+          "Accessibility & Contrast",
+        ],
       },
       {
         id: "product-consulting",
         title: "Product Consulting",
         icon: "Lightbulb",
-        description: "Helping founders validate ideas, define MVPs and transform concepts into scalable products.",
+        description:
+          "Helping founders clarify requirements, prioritize an MVP, and plan practical architecture.",
         features: [
-          "MVP Planning",
+          "MVP Scope Planning",
           "Feature Prioritization",
-          "Product Roadmap",
-          "Technical Consultation",
-          "User Flow Design",
-          "Architecture Planning"
-        ]
-      },
-      {
-        id: "ai-solutions",
-        title: "AI Solutions",
-        icon: "Bot",
-        description: "Integrating modern AI capabilities into web applications using the latest LLM technologies.",
-        features: [
-          "OpenAI Integration",
-          "Gemini Integration",
-          "AI Chatbots",
-          "Prompt Engineering",
-          "Workflow Automation",
-          "AI Features"
-        ]
+          "User Flow Mapping",
+          "Frontend Architecture",
+        ],
       },
       {
         id: "creative-consulting",
         title: "Creative Consulting",
         icon: "Sparkles",
-        description: "Helping individuals and startups refine ideas through storytelling, product thinking and innovation.",
+        description:
+          "Combining product thinking and storytelling to sharpen messaging, concepts, and digital experiences.",
         features: [
           "Idea Validation",
-          "Creative Direction",
-          "Story Development",
-          "Brand Storytelling",
+          "Product Storytelling",
+          "Narrative Structure",
           "Feature Brainstorming",
-          "Innovation Sessions"
-        ]
-      }
-    ]
-  },
-
-  freelance: {
-    title: "Freelance Services",
-    platforms: [
-      "Fiverr",
-      "Upwork",
-      "Direct Clients"
+        ],
+      },
     ],
-    availability: "Open",
-    responseTime: "Within 24 Hours",
-    services: [
-      "React Development",
-      "Dashboard Development",
-      "Landing Page Development",
-      "Portfolio Websites",
-      "Admin Panels",
-      "Product Consultation",
-      "UI Improvements",
-      "Frontend Bug Fixes"
-    ]
   },
 
-  workProcess: {
-    title: "How I Work",
-    steps: [
+  projects: {
+    title: "Selected Work",
+    subtitle:
+      "Open-source engineering, client websites, enterprise systems, and full-stack applications.",
+    categories: ["All", "Engineering", "Client & Agency", "Enterprise", "Personal"],
+    featured: [
       {
-        step: 1,
-        title: "Discovery",
-        description: "Understand the business goals, users and project requirements."
+        id: "formx",
+        title: "FormX — Schema-driven React form engine",
+        slug: "formx",
+        category: "Engineering",
+        featured: true,
+        status: "Open-source engineering",
+        year: "Open Source",
+        description:
+          "A React and TypeScript form engine for dynamic fields, dependent rules, and complex form workflows.",
+        challenge:
+          "When one field changes, recalculating unrelated fields wastes work.",
+        solution:
+          "FormX tracks dependencies so it can recalculate only the parts affected by the edit.",
+        proof: [
+          "Public source repository with Vitest unit tests and Playwright E2E suite",
+          "Recorded 78.3 ms median for a single-cell edit updating a column-sum footer in a 1,000-row data sheet under 4× CPU throttling (Chromium, React production build; scenario budget was < 50 ms)",
+        ],
+        responsibilities: [
+          "Dependency Graph Tracking",
+          "Schema-Driven Form Rendering",
+          "Performance Benchmarking",
+        ],
+        technologies: ["React", "TypeScript", "Vitest", "Playwright"],
+        features: [
+          "Dynamic Field Schemas",
+          "Dependency-Tracked Recalculation",
+          "Conditional Rule Evaluation",
+          "Type-Safe Engine API",
+        ],
+        role: "Author & Core Maintainer",
+        github: "https://github.com/Renganathan21/formex",
+        color: "#4F46E5",
       },
       {
-        step: 2,
-        title: "Planning",
-        description: "Design the architecture, user flow and development roadmap."
+        id: "pipeline-builder",
+        title: "Pipeline Builder",
+        slug: "pipeline-builder",
+        category: "Enterprise",
+        featured: true,
+        status: "Production",
+        year: "2024",
+        description:
+          "Enterprise visual pipeline designer allowing teams to orchestrate, configure, and monitor workflow integration pipelines with logic mapping.",
+        challenge:
+          "Configuring multi-step workflow integrations through nested forms made conditional logic hard to follow and validate.",
+        solution:
+          "Built a node-based visual canvas with dynamic schema validation and conditional flow routing.",
+        responsibilities: [
+          "Frontend Architecture",
+          "React Components",
+          "Dynamic Flow Routing",
+          "JSON Schema Validation",
+        ],
+        technologies: [
+          "React.js",
+          "TypeScript",
+          "Valtio",
+          "React Flow",
+          "Tailwind CSS",
+        ],
+        features: [
+          "Visual Node Drag & Drop",
+          "Dynamic Validation Schema",
+          "Conditional Flow Routing",
+          "Realtime State Visualization",
+        ],
+        role: "Lead Frontend Engineer",
+        color: "#00D4FF",
       },
       {
-        step: 3,
-        title: "Design",
-        description: "Create intuitive and modern user experiences before development."
+        id: "node-hub",
+        title: "Node Hub",
+        slug: "node-hub",
+        category: "Personal",
+        featured: true,
+        status: "Active Build",
+        year: "2026",
+        description:
+          "Relationship-first group task and expense tracker. Organizes collaboration around trusted personal nodes and shared networks with built-in proof-of-action confirmation.",
+        challenge:
+          "Groups stitch together fragmented apps (chat, expense splits, task lists) to coordinate activity, with no connection between logs, proof, and alignment.",
+        solution:
+          "Implemented custom confirmation states for tasks and expenses, a scoped comment timeline for proof sharing, and PWA push notifications.",
+        responsibilities: [
+          "Solo Creator & Architect",
+          "Product Strategy & Roadmap",
+          "UX/UI Design & Prototyping",
+          "Full-Stack Development",
+        ],
+        technologies: [
+          "React.js",
+          "Tailwind CSS",
+          "Supabase",
+          "TypeScript",
+          "Web Push API",
+        ],
+        features: [
+          "Trusted Node Connections",
+          "Evidence-Scoped Comments",
+          "Multi-Stage Modules & Deadlines",
+          "Group Spend Analytics",
+        ],
+        role: "Creator & Full-Stack Builder",
+        color: "#38BDF8",
       },
       {
-        step: 4,
-        title: "Development",
-        description: "Build scalable, maintainable and high-performance applications."
+        id: "release-issue-tracker",
+        title: "Organization Release & Issue Tracker",
+        slug: "release-issue-tracker",
+        category: "Enterprise",
+        featured: true,
+        status: "Private repo · Organization tool",
+        year: "2025",
+        description:
+          "All-in-one organization issue tracker and release governance platform with RBAC approvals across testing, config, QA, development, and DevOps teams.",
+        challenge:
+          "Moving code across environments without structured QA/Dev lead sign-offs, release notes, return test verification, or conflict checks slows down production releases and hides regressions.",
+        solution:
+          "Built a role-gated workflow where issues raised by testing, config, or QA teams require QA Lead approval before reaching the Dev Lead for assignment; fixes deployed to an environment notify stakeholders with a test pass/fail report, require release notes before DevOps production handoff, support code reverts, and surface cross-feature conflicts in one dashboard.",
+        proof: [
+          "Private repository (architecture and workflow summarized without exposing internal code)",
+        ],
+        responsibilities: [
+          "Role-Based Access Control (RBAC)",
+          "Multi-Stage QA & Dev Lead Approval Flows",
+          "Environment Promotion & Return Test Reporting",
+          "Release Notes, Revert & Conflict Visibility Dashboard",
+        ],
+        technologies: ["React", "TypeScript", "Node.js", "RBAC"],
+        features: [
+          "QA Lead & Dev Lead Approval Gates",
+          "Environment Promotion & Test Status Feedback",
+          "Automated Release Notes for DevOps Handoff",
+          "Code Revert & Cross-Feature Conflict Detection",
+        ],
+        role: "Full-Stack & Workflow Architect",
+        color: "#6D28D9",
       },
       {
-        step: 5,
-        title: "Testing",
-        description: "Ensure quality, responsiveness and performance across devices."
+        id: "friends-chat-app",
+        title: "Friends Chat App",
+        slug: "friends-chat-app",
+        category: "Engineering",
+        featured: true,
+        status: "Full-stack MERN web app",
+        year: "2024",
+        description:
+          "A MERN stack real-time messaging web application where users can create group chats, message friends, and share files.",
+        challenge:
+          "Group conversations and shared attachments need immediate delivery across active sessions without full page reloads.",
+        solution:
+          "Built a React and Zustand client paired with an Express, MongoDB, Socket.IO, and Multer backend to support group rooms, live messaging, and file sharing.",
+        proof: [
+          "Public source repository with separate React frontend and Express/Socket.IO backend",
+          "Live web application deployed on Netlify",
+        ],
+        responsibilities: [
+          "MERN Stack Architecture",
+          "Socket.IO Real-Time Messaging",
+          "Group Creation & File Sharing (Multer)",
+        ],
+        technologies: [
+          "MongoDB",
+          "Express.js",
+          "React",
+          "Node.js",
+          "Socket.IO",
+          "Multer",
+          "Tailwind CSS",
+        ],
+        features: [
+          "Group Chat Creation",
+          "Real-Time Messaging",
+          "File Upload & Sharing",
+          "JWT Authentication",
+        ],
+        role: "Full-Stack Developer",
+        github: "https://github.com/Renganathan21/friends-chat-app",
+        demo: "https://friends-123.netlify.app/chat",
+        color: "#10B981",
       },
       {
-        step: 6,
-        title: "Launch",
-        description: "Deploy, monitor and continuously improve the product."
-      }
-    ]
+        id: "5d-solutions",
+        title: "5D Solutions / EZIRA",
+        slug: "5d-solutions",
+        category: "Client & Agency",
+        featured: true,
+        status: "Client website",
+        year: "2025",
+        description:
+          "Built a client website that brings the agency’s services, selected work, and project inquiries into one place. The inquiry form lets prospective clients specify a service, budget range, and project brief.",
+        challenge:
+          "Prospective agency clients need a straightforward way to understand service scope and submit structured inquiry details without back-and-forth emails.",
+        solution:
+          "Designed and built a unified Next.js agency site pairing service overviews and selected work with a structured inquiry form capturing service type, budget range, and brief.",
+        proof: [
+          "Live digital marketing agency website deployed on Vercel",
+          "Public Next.js + TypeScript + Tailwind CSS codebase",
+        ],
+        responsibilities: [
+          "Agency Website Build",
+          "Structured Inquiry Form (Service, Budget, Brief)",
+          "Responsive Layout",
+        ],
+        technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        features: [
+          "Services & Selected Work Showcase",
+          "Service & Budget-Range Inquiry Form",
+          "Responsive Client Navigation",
+        ],
+        role: "Frontend Developer",
+        github: "https://github.com/Renganathan21/5D-Solutions",
+        demo: "https://5-d-solutions.vercel.app/",
+        color: "#6366F1",
+      },
+      {
+        id: "journalist-beta",
+        title: "Journalist Beta",
+        slug: "journalist-beta",
+        category: "Client & Agency",
+        featured: true,
+        status: "Client website · Editorial portfolio",
+        year: "2025",
+        description:
+          "Built a portfolio website for a journalist, with dedicated sections for articles, interviews, and career history. Readers can browse work through a categorized archive or open an individual story, with light, dark, and reader modes available.",
+        challenge:
+          "Long-form journalism portfolios need fast browsing across beats alongside a distraction-free reading experience for individual stories.",
+        solution:
+          "Structured dedicated sections for articles, interviews, and career history with a categorized archive and light, dark, and reader modes on story pages.",
+        proof: [
+          "Live editorial portfolio deployed on Vercel with categorized archive and story reader modes",
+        ],
+        responsibilities: [
+          "Editorial Portfolio Architecture",
+          "Categorized Story Archive",
+          "Light, Dark & Reader Modes",
+        ],
+        technologies: ["React", "TypeScript", "Tailwind CSS"],
+        features: [
+          "Articles, Interviews & Career History",
+          "Categorized Story Archive",
+          "Light, Dark & Reader Modes",
+        ],
+        role: "Frontend Developer",
+        demo: "https://journalist-beta.vercel.app/",
+        color: "#8B5CF6",
+      },
+      {
+        id: "sipfinity",
+        title: "Sipfinity — Custom ordering experience",
+        slug: "sipfinity",
+        category: "Client & Agency",
+        featured: true,
+        status: "Interactive web app demo",
+        year: "Demo",
+        description:
+          "A juice-shop ordering experience where customers can mix their own drink from available ingredients and see an order summary.",
+        challenge:
+          "A custom order is easy to miscommunicate when the customer has to explain every ingredient.",
+        solution:
+          "I built a drink mixer and order summary so customers can show the exact order to staff.",
+        proof: [
+          "Interactive drink mixer allowing custom ingredient selection",
+          "Live on-screen order summary built for staff review",
+        ],
+        responsibilities: [
+          "Interactive UI Architecture",
+          "Custom Drink Mixer Flow",
+          "Order Summary State",
+        ],
+        technologies: ["React", "Vite", "JavaScript", "CSS"],
+        features: [
+          "Ingredient Mixer",
+          "On-Screen Order Summary",
+          "Responsive Ordering UI",
+        ],
+        role: "Frontend & Interactive UI",
+        demo: "https://sipfinity.netlify.app/",
+        color: "#6D28D9",
+      },
+      {
+        id: "story-forge",
+        title: "Story Forge — AI story generator interface",
+        slug: "story-forge",
+        category: "Client & Agency",
+        featured: true,
+        status: "Client prototype · UI only",
+        year: "Prototype",
+        description:
+          "A prototype for turning a short idea into a story. The interface lets a user describe the idea, shape the characters, and choose a genre.",
+        challenge: "A blank prompt gives users little direction.",
+        solution:
+          "I designed the interface around story choices people already understand.",
+        proof: [
+          "Structured input flow covering premise, character shaping, and genre selection in the live UI prototype",
+        ],
+        responsibilities: [
+          "Guided Prompt UX Design",
+          "Character & Genre Form Flow",
+          "Frontend Prototype Build",
+        ],
+        technologies: ["React", "Vite", "Tailwind CSS"],
+        features: [
+          "Idea Prompt Input",
+          "Character Shaping Controls",
+          "Genre Selection Flow",
+        ],
+        role: "UI Design & React Build",
+        demo: "https://epic-story-force.netlify.app/",
+        color: "#8B5CF6",
+      },
+      {
+        id: "invoice-app",
+        title: "Invoice App",
+        slug: "invoice-app",
+        category: "Engineering",
+        featured: true,
+        status: "React utility build",
+        year: "2024",
+        description:
+          "A React app for creating customized invoices with business details, client information, and itemized charges.",
+        challenge:
+          "Manually formatting business details, client billing info, and itemized lines in spreadsheets makes invoice updates repetitive.",
+        solution:
+          "Built a structured React interface separating sender details, client fields, and repeatable itemized charge rows.",
+        responsibilities: [
+          "React Component Design",
+          "Structured Business & Client Forms",
+          "Itemized Charge Line Management",
+        ],
+        technologies: ["React", "JavaScript", "CSS"],
+        features: [
+          "Custom Business Details",
+          "Client Information Fields",
+          "Itemized Charges Entry",
+        ],
+        role: "Frontend Developer",
+        color: "#475569",
+      },
+      {
+        id: "racket-hub",
+        title: "RacketHub",
+        slug: "racket-hub",
+        category: "Personal",
+        featured: true,
+        status: "Completed (Phase 1)",
+        year: "2025",
+        description:
+          "Racket sports portal delivering live scoring, match-by-match analytical tracking, 9-zone court heatmap diagnostics, and performance timelines.",
+        challenge:
+          "Local racket sports matches are rarely recorded digitally, resulting in lost match histories and lack of structured player stats.",
+        solution:
+          "Designed a digital match tracker with automated set/winner logic and granular shot event logging (smash, drop, unforced errors).",
+        responsibilities: [
+          "Lead Developer",
+          "Frontend Architect",
+          "Analytics Engine Designer",
+        ],
+        technologies: [
+          "React.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "D3.js",
+          "Recharts",
+        ],
+        features: [
+          "Match Scoring & Sync",
+          "Shot Event Analytics",
+          "9-Zone Court Heatmap",
+          "Quick Result Logger",
+        ],
+        role: "Lead Developer",
+        color: "#4ADE80",
+      },
+      {
+        id: "enterprise-ui",
+        title: "Enterprise Core UI",
+        slug: "enterprise-ui",
+        category: "Enterprise",
+        featured: true,
+        status: "Production",
+        year: "2023 - Present",
+        description:
+          "High-performance enterprise portal focused on customizable business modules and responsive UI systems.",
+        challenge:
+          "Develop scalable frontend architecture capable of handling dynamic enterprise modules and responsive data rendering.",
+        solution:
+          "Built reusable React components with configurable business logic and tuned application state for complex enterprise screens.",
+        responsibilities: [
+          "Frontend Architecture",
+          "UI Optimization",
+          "Visual Logic Processors",
+          "Dynamic Form Engines",
+          "Performance Tuning",
+        ],
+        technologies: [
+          "React.js",
+          "TypeScript",
+          "PrimeReact",
+          "Material UI",
+          "Redux",
+          "REST API",
+          "GraphQL",
+        ],
+        features: [
+          "Dynamic Forms",
+          "Process Visualizer",
+          "Role Based Access",
+          "Analytics Dashboard",
+          "Configurable Modules",
+          "Responsive UI",
+        ],
+        role: "Lead Frontend Engineer",
+        color: "#5B6CFF",
+      },
+      {
+        id: "interactive-flow",
+        title: "Interactive Flow Designer",
+        slug: "interactive-flow",
+        category: "Enterprise",
+        featured: true,
+        status: "Production",
+        year: "2024",
+        description:
+          "Visual canvas designer for interactive automation flow orchestration.",
+        technologies: ["React.js", "TypeScript", "React Flow"],
+        features: [
+          "Node Editor",
+          "Flow Automation",
+          "Conditional Logic",
+          "Drag & Drop",
+        ],
+        role: "Frontend Engineer",
+        color: "#FFB800",
+      },
+      {
+        id: "crypto-dashboard",
+        title: "Crypto Dashboard",
+        category: "Personal",
+        featured: true,
+        status: "Completed",
+        year: "2023",
+        description:
+          "Cryptocurrency market interface with TradingView chart widgets and responsive layout.",
+        technologies: [
+          "React.js",
+          "Tailwind CSS",
+          "TradingView",
+          "Framer Motion",
+        ],
+        features: [
+          "Market Watchlist",
+          "Trading Charts",
+          "Dark Mode",
+          "Responsive Design",
+        ],
+        role: "Frontend Developer",
+        color: "#14B8A6",
+      },
+    ],
+    moreWorkTitle: "More work",
+    secondary: [
+      {
+        id: "spendwise",
+        title: "SpendWise",
+        status: "Full-stack app · Live demo & code",
+        summary:
+          "Personal finance and recurring expense tracker built with Next.js App Router, authenticated API routes, and MongoDB persistence.",
+        architecture: {
+          ui: "Next.js App Router, React, TypeScript, Tailwind CSS, Recharts analytics, CSV import, and CSV/PDF export.",
+          api: "Next.js Route Handlers with jose HTTP-only JWT session cookies and bcryptjs auth.",
+          persistence:
+            "MongoDB with Mongoose schemas for users, transactions, budgets, categories, and recurring items.",
+        },
+        technologies: ["Next.js", "React", "TypeScript", "MongoDB"],
+        demo: "https://tracker-chi-orcin.vercel.app",
+        github: "https://github.com/Renganathan21/tracker",
+      },
+      {
+        id: "chicken-city",
+        title: "Chicken City",
+        status: "Ordering prototype",
+        summary: "Restaurant ordering prototype. My first project after college.",
+        technologies: ["React", "Tailwind CSS", "Firebase"],
+        demo: "https://chicken-city.netlify.app/",
+        github: "https://github.com/Renganathan21/Kizza",
+      },
+      {
+        id: "dentalist",
+        title: "Dentalist",
+        status: "Landing page UI",
+        summary: "Early client landing page for a dental appointment product.",
+        technologies: ["React", "CSS"],
+        demo: "https://dental-appoitment-app.netlify.app/",
+      },
+    ],
   },
 
-  whyChooseMe: {
-    title: "Why Work With Me?",
-    items: [
+  about: {
+    title: "About Me",
+    subtitle: "Engineering Ideas. Designing Experiences. Writing Stories.",
+    introduction:
+      "I’m Renga Nathan, a developer and team lead. I work directly with clients to clarify requirements, work out what’s worth building, and guide the team through delivery. I’m comfortable owning a feature across the interface, integrations, and handoff.",
+    description: [
+      "Over the past few years, I've worked on enterprise applications where performance, maintainability, and user experience are equally important. Every feature I build focuses on solving real business problems while delivering a seamless experience.",
+      "Outside client and product engineering, I enjoy building side projects, experimenting with AI workflows, and writing fiction novels. Whether it's developing software, scoping an MVP, or writing a story, my approach stays the same—understand the problem deeply, simplify complexity, and build something reliable.",
+    ],
+    profileImage:
+      "https://avatars.githubusercontent.com/u/114427016?s=400&u=e672de3a4ec8cb0848bac902c8d837c44df84669&v=4",
+    highlights: [
       {
-        title: "Enterprise Experience",
-        description: "Experience building enterprise applications used in production."
+        title: "Enterprise Frontend Development",
+        description:
+          "Building scalable React and TypeScript applications for enterprise teams.",
+        icon: "Building2",
       },
       {
-        title: "Product Mindset",
-        description: "I don't just write code—I think about the product and the user."
+        title: "Product Thinking",
+        description:
+          "Turning ambiguous requirements into focused, shippable digital products.",
+        icon: "Lightbulb",
       },
       {
-        title: "Creative Thinking",
-        description: "Combining engineering with storytelling leads to more engaging products."
+        title: "AI Exploration",
+        description:
+          "Integrating practical LLM and automation workflows into web applications.",
+        icon: "Bot",
       },
       {
-        title: "Clean Architecture",
-        description: "Scalable, maintainable and reusable codebase."
+        title: "Creative Writing",
+        description:
+          "Published author exploring emotional and science-fiction storytelling.",
+        icon: "BookOpen",
       },
-      {
-        title: "Long-Term Support",
-        description: "Focused on building products that are easy to maintain and extend."
-      },
-      {
-        title: "Continuous Learning",
-        description: "Always exploring modern technologies and industry best practices."
-      }
-    ]
-  },
-
-  collaboration: {
-    title: "Looking For",
-    items: [
-      "Startup Founders",
-      "SaaS Companies",
-      "Product Teams",
-      "Creative Agencies",
-      "Authors",
-      "Indie Makers",
-      "Enterprise Clients",
-      "Freelance Opportunities"
-    ]
+    ],
   },
 
   experience: {
     title: "Experience",
-    subtitle: "Building enterprise applications and delivering scalable frontend solutions.",
+    subtitle:
+      "Building enterprise applications and leading frontend delivery.",
     items: [
       {
         id: "vivant360",
         company: "Vivant360 Software Services",
-        companyLogo: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=200&auto=format&fit=crop",
         position: "Lead Frontend Engineer",
         employmentType: "Full Time",
         location: "Tirunelveli, Tamil Nadu, India",
         workMode: "Hybrid",
-        duration: "2023 - Present",
+        duration: currentExperience.sinceLabel,
         experience: currentExperience.displayYears,
         current: true,
-        description: "Leading frontend development for enterprise-grade product suites. Highly awarded for outstanding engineering contributions (Rising Star Award) with a strong focus on UI performance optimization, modular component systems, and resolving complex technical challenges.",
+        description:
+          "Leading frontend development for enterprise product suites. Recognized with the Rising Star Award and Outstanding Excellence Award for UI performance optimization, modular component systems, and delivery ownership.",
         responsibilities: [
-          "Lead product UI development and feature orchestration.",
-          "Build high-performance, modular, and reusable React UI component systems.",
-          "Design and implement dynamic form systems.",
-          "Develop complex logic routing and interactive canvas interfaces.",
-          "Implement robust role-based system access.",
-          "Optimize rendering cycles and application loading speeds.",
-          "Solve complex frontend performance bottlenecks and engineering problems.",
-          "Collaborate directly with cross-functional product and QA teams.",
-          "Participate in product architecture and scalability discussion.",
-          "Maintain high-quality clean code standards across the platform."
+          "Lead product UI development and feature delivery with cross-functional product and QA teams.",
+          "Build modular, reusable React and TypeScript component systems.",
+          "Design and implement schema-driven dynamic form systems.",
+          "Develop interactive logic routing and visual canvas interfaces.",
+          "Implement role-based access control flows and performance optimizations.",
         ],
         technologies: [
           "React.js",
@@ -824,7 +763,7 @@ export const defaultPortfolio: PortfolioData = {
           "GraphQL",
           "Docker",
           "Vite",
-          "Git"
+          "Git",
         ],
         projects: [
           "Enterprise UI Platform",
@@ -832,367 +771,10 @@ export const defaultPortfolio: PortfolioData = {
           "Interactive Process Designer",
           "IAM Access Control",
           "Form Orchestrator",
-          "Analytics Portal"
-        ]
-      }
-    ]
-  },
-
-  freelancing: {
-    title: "Freelancing",
-    status: "Active",
-    description: "Working on independent projects including portfolio websites, dashboards, admin panels and AI-powered web applications.",
-    services: [
-      "Portfolio Websites",
-      "Landing Pages",
-      "React Applications",
-      "Admin Dashboards",
-      "Enterprise UI",
-      "AI Integrations",
-      "Frontend Consultation"
-    ]
-  },
-
-  education: {
-    title: "Education",
-    items: [
-      {
-        degree: "MBA - Product Management",
-        institution: "Correspondence Programme",
-        duration: "2024 - Present",
-        status: "Pursuing"
+          "Analytics Portal",
+        ],
       },
-      {
-        degree: "Bachelor of Science - Computer Science",
-        institution: "University",
-        duration: "2020 - 2023",
-        status: "Completed"
-      }
-    ]
-  },
-
-  certifications: {
-    title: "Certifications",
-    items: [
-      {
-        title: "React.js Development",
-        issuer: "CoderProfession",
-        year: "2022"
-      },
-      {
-        title: "Python Programming",
-        issuer: "CoderProfession",
-        year: "2020"
-      }
-    ]
-  },
-
-  awards: {
-    title: "Awards",
-    items: [
-      {
-        title: "Rising Star Award",
-        organization: "Vivant360 Software Services",
-        description: "Recognized for outstanding contribution and rapid professional growth."
-      },
-      {
-        title: "Outstanding Excellence",
-        organization: "Vivant360 Software Services",
-        description: "Awarded for consistent performance and quality delivery."
-      }
-    ]
-  },
-
-  achievements: {
-    title: "Achievements",
-    items: [
-      {
-        title: "Published Author",
-        description: "Successfully published the novel 'When We Meet Again'.",
-        icon: "BookOpen"
-      },
-      {
-        title: "Enterprise Development",
-        description: "Built enterprise-grade applications used in production.",
-        icon: "Building2"
-      },
-      {
-        title: "AI Development",
-        description: "Integrated Generative AI capabilities into modern applications.",
-        icon: "Bot"
-      },
-      {
-        title: "Creative Product Ideas",
-        description: "Designed multiple startup and SaaS product concepts.",
-        icon: "Lightbulb"
-      }
-    ]
-  },
-
-  careerHighlights: {
-    title: "Career Highlights",
-    items: [
-      currentExperience.displayFull,
-      "Enterprise Software Experience",
-      "20+ Projects Delivered",
-      "Published Author",
-      "React.js Specialist",
-      "Product Thinker",
-      "AI Enthusiast",
-      "Creative Consultant"
-    ]
-  },
-
-  projects: {
-    title: "Featured Projects",
-    subtitle: "A collection of enterprise applications, AI products and creative projects I've built over the years.",
-    categories: [
-      "All",
-      "Enterprise",
-      "Frontend",
-      "AI",
-      "Personal",
-      "Writing"
     ],
-    featured: [
-      {
-        id: "enterprise-ui",
-        title: "Enterprise Core UI",
-        slug: "enterprise-ui",
-        category: "Enterprise",
-        featured: true,
-        status: "Production",
-        year: "2023 - Present",
-        thumbnail: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop",
-        gallery: [
-          "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop"
-        ],
-        description: "High-performance enterprise portal focused on customizable business modules and responsive UI systems.",
-        challenge: "Develop scalable frontend architecture capable of handling dynamic enterprise modules and highly performant data rendering.",
-        solution: "Built reusable React components with configurable business logic and fine-tuned application state, improving rendering latency.",
-        responsibilities: [
-          "Frontend Architecture",
-          "UI Optimization",
-          "Visual Logic Processors",
-          "Dynamic Form Engines",
-          "Performance Tuning"
-        ],
-        technologies: [
-          "React.js",
-          "TypeScript",
-          "PrimeReact",
-          "Material UI",
-          "Redux",
-          "REST API",
-          "GraphQL"
-        ],
-        features: [
-          "Dynamic Forms",
-          "Process Visualizer",
-          "Role Based Access",
-          "Analytics Dashboard",
-          "Configurable Modules",
-          "Responsive UI"
-        ],
-        teamSize: "10+",
-        role: "Lead Frontend Engineer",
-        github: "",
-        demo: "",
-        caseStudy: "#",
-        color: "#5B6CFF"
-      },
-      {
-        id: "pipeline-builder",
-        title: "Pipeline Builder",
-        slug: "pipeline-builder",
-        category: "Enterprise",
-        featured: true,
-        status: "Production",
-        year: "2024",
-        thumbnail: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600&auto=format&fit=crop",
-        description: "Enterprise-grade visual pipeline designer allowing teams to orchestrate, configure, and monitor data & workflow integration pipelines with zero-code logic mapping.",
-        responsibilities: [
-          "Frontend Architecture",
-          "React Components",
-          "Dynamic Flow Routing",
-          "JSON Schema Validation"
-        ],
-        technologies: [
-          "React.js",
-          "TypeScript",
-          "Valtio",
-          "React Flow",
-          "Tailwind CSS"
-        ],
-        features: [
-          "Visual Node Drag & Drop",
-          "Dynamic Validation Schema",
-          "Conditional Flow Routing",
-          "Realtime State Visualization"
-        ],
-        color: "#00D4FF"
-      },
-      {
-        id: "interactive-flow",
-        title: "Interactive Flow Designer",
-        slug: "interactive-flow",
-        category: "Enterprise",
-        featured: true,
-        status: "Production",
-        thumbnail: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600&auto=format&fit=crop",
-        description: "Visual canvas designer for interactive automation flow orchestration.",
-        technologies: [
-          "React.js",
-          "TypeScript",
-          "React Flow"
-        ],
-        features: [
-          "Node Editor",
-          "Flow Automation",
-          "Conditional Logic",
-          "Drag & Drop"
-        ],
-        color: "#FFB800"
-      },
-      {
-        id: "epic-story-force",
-        title: "Epic Story Force",
-        slug: "epic-story-force",
-        category: "AI",
-        featured: true,
-        status: "Live",
-        thumbnail: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop",
-        description: "AI powered storytelling platform capable of generating stories, characters and worlds.",
-        technologies: [
-          "React.js",
-          "Node.js",
-          "Gemini API",
-          "Express.js",
-          "Framer Motion"
-        ],
-        features: [
-          "AI Story Generator",
-          "Character Generator",
-          "World Builder",
-          "Export Stories"
-        ],
-        demo: "https://epic-story-force.netlify.app",
-        color: "#8B5CF6"
-      },
-      {
-        id: "crypto-dashboard",
-        title: "Crypto Dashboard",
-        category: "Frontend",
-        featured: true,
-        status: "Completed",
-        thumbnail: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=600&auto=format&fit=crop",
-        description: "Modern cryptocurrency dashboard with TradingView integration and animated charts.",
-        technologies: [
-          "React.js",
-          "Tailwind CSS",
-          "TradingView",
-          "Framer Motion"
-        ],
-        features: [
-          "Live Prices",
-          "Trading Charts",
-          "Dark Mode",
-          "Responsive Design"
-        ],
-        color: "#14B8A6"
-      },
-      {
-        id: "node-hub",
-        title: "Node Hub",
-        slug: "node-hub",
-        category: "Personal",
-        featured: true,
-        status: "Active Build",
-        year: "2026",
-        thumbnail: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop",
-        description: "Relationship-first group task and expense tracker. Organizes collaboration around trusted personal nodes and shared networks with built-in proof-of-action confirmation.",
-        challenge: "Groups stitch together fragmented apps (chat, expense splits, task lists) to coordinate activity, with no connection between logs, proof, and alignment.",
-        solution: "Implemented custom confirmation states for tasks/expenses, a scoped comment timeline for proof sharing, and progressive web application installability with Web Push.",
-        responsibilities: [
-          "Solo Creator & Architect",
-          "Product Strategy & Roadmap",
-          "UX/UI Design & Prototyping",
-          "Full-Stack Development"
-        ],
-        technologies: [
-          "React.js",
-          "Tailwind CSS",
-          "Supabase",
-          "TypeScript",
-          "Web Push API",
-          "Resend"
-        ],
-        features: [
-          "Trusted Node Connections",
-          "Evidence-Scoped Comments & Proof Photos",
-          "Multi-Stage Modules, Sprints & Deadlines",
-          "Comprehensive Group Spend Analytics",
-          "Email & Push Notification Sync"
-        ],
-        color: "#38BDF8"
-      },
-      {
-        id: "racket-hub",
-        title: "RacketHub",
-        slug: "racket-hub",
-        category: "Personal",
-        featured: true,
-        status: "Completed (Phase 1)",
-        year: "2025",
-        thumbnail: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=600&auto=format&fit=crop",
-        description: "Advanced racket sports portal delivering real-time live scoring, match-by-match analytical tracking, 9-zone court heatmap diagnostics, and deep performance metric timelines.",
-        challenge: "Local racket sports matches are rarely recorded digitally, resulting in lost match histories, lack of player statistics, and no permanent athletic identity.",
-        solution: "Designed a dedicated digital sports ecosystem with automated set/winner logic, real-time live broadcasting streams, and granular shot event tracking (smash, drop, unforced errors).",
-        responsibilities: [
-          "Lead Developer",
-          "Frontend Architect",
-          "Analytics Engine Designer",
-          "Creative Director"
-        ],
-        technologies: [
-          "React.js",
-          "TypeScript",
-          "Tailwind CSS",
-          "D3.js",
-          "Recharts"
-        ],
-        features: [
-          "Real-Time Match Scoring & Sync",
-          "Granular Shot Event Analytics",
-          "9-Zone Court Performance Heatmap",
-          "Chronological Replay Timeline",
-          "Simplified Quick Result Logger"
-        ],
-        color: "#4ADE80"
-      }
-    ]
-  },
-
-  projectMetrics: {
-    title: "Project Highlights",
-    items: [
-      {
-        label: "Projects Built",
-        value: "20+"
-      },
-      {
-        label: "Enterprise Products",
-        value: "5+"
-      },
-      {
-        label: "AI Projects",
-        value: "4+"
-      },
-      {
-        label: "Frontend Applications",
-        value: "15+"
-      }
-    ]
   },
 
   books: {
@@ -1205,14 +787,9 @@ export const defaultPortfolio: PortfolioData = {
         title: "When We Meet Again",
         status: "Published",
         type: "Novel",
-        genre: [
-          "Romance",
-          "Drama",
-          "Emotional Fiction"
-        ],
-        cover: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=600&auto=format&fit=crop",
-        banner: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop",
-        description: "A heartfelt story exploring love, destiny and the unexpected moments that reconnect two lives.",
+        genre: ["Romance", "Drama", "Emotional Fiction"],
+        description:
+          "A heartfelt story exploring love, destiny and the unexpected moments that reconnect two lives.",
         shortDescription: "A story about love, memories and second chances.",
         published: true,
         publishYear: "2025",
@@ -1221,9 +798,7 @@ export const defaultPortfolio: PortfolioData = {
         purchaseLinks: {
           amazon: "https://amzn.in/d/0dat733U",
           kindle: "https://amzn.in/d/0dat733U",
-          paperback: "https://amzn.in/d/0dat733U"
         },
-        gallery: []
       },
       {
         id: "soulstone",
@@ -1231,15 +806,10 @@ export const defaultPortfolio: PortfolioData = {
         title: "Soulstone",
         status: "Writing",
         type: "Novel",
-        genre: [
-          "Science Fiction",
-          "Fantasy",
-          "Adventure"
-        ],
-        cover: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop",
-        banner: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop",
-        description: "An ambitious science-fantasy universe exploring mysterious powers, civilizations and the connection between humanity and the unknown.",
-        progress: 35
+        genre: ["Science Fiction", "Fantasy", "Adventure"],
+        description:
+          "An ambitious science-fantasy universe exploring mysterious powers, civilizations and the connection between humanity and the unknown.",
+        progress: 35,
       },
       {
         id: "when-we-meet-again-2",
@@ -1247,321 +817,250 @@ export const defaultPortfolio: PortfolioData = {
         title: "When We Meet Again - Sequel",
         status: "Planning",
         type: "Novel",
-        genre: [
-          "Romance",
-          "Drama"
+        genre: ["Romance", "Drama"],
+        description:
+          "Continuing the emotional journey of the characters from the first novel.",
+        progress: 10,
+      },
+    ],
+  },
+
+  skills: {
+    title: "Skills",
+    subtitle:
+      "Core focus on React, TypeScript, Node.js, and API integration, alongside supporting tools.",
+    categories: [
+      {
+        title: "Core Stack",
+        icon: "Code2",
+        skills: [
+          "React",
+          "TypeScript",
+          "Node.js",
+          "API Integration",
+          "Next.js",
+          "JavaScript (ES6+)",
         ],
-        cover: "https://images.unsplash.com/photo-1474932430478-367dbb6832c1?q=80&w=600&auto=format&fit=crop",
-        description: "Continuing the emotional journey of the characters from the first novel.",
-        progress: 10
-      }
-    ]
+      },
+      {
+        title: "Frontend & UI",
+        icon: "Monitor",
+        skills: [
+          "HTML5",
+          "CSS3",
+          "Tailwind CSS",
+          "Material UI",
+          "PrimeReact",
+          "Redux Toolkit",
+          "Valtio",
+          "React Flow",
+          "React Hook Form",
+        ],
+      },
+      {
+        title: "Backend & Data",
+        icon: "Server",
+        skills: [
+          "Express.js",
+          "REST API",
+          "GraphQL",
+          "MongoDB",
+          "Firebase",
+          "Supabase",
+          "SQL",
+        ],
+      },
+      {
+        title: "AI & Automation",
+        icon: "Bot",
+        skills: [
+          "OpenAI API",
+          "Google Gemini API",
+          "Prompt Design",
+          "Workflow Automation",
+        ],
+      },
+      {
+        title: "Testing & Tooling",
+        icon: "Settings",
+        skills: [
+          "Vitest",
+          "Playwright",
+          "Git",
+          "GitHub",
+          "Docker",
+          "Vite",
+          "Postman",
+        ],
+      },
+    ],
   },
-
-  writingJourney: {
-    title: "Writing Journey",
-    description: "Writing allows me to explore ideas beyond technology. Every story begins with a simple question: 'What if?' That curiosity drives both my software engineering and my novels.",
-    timeline: [
-      {
-        year: "2024",
-        title: "Started Writing Seriously"
-      },
-      {
-        year: "2025",
-        title: "Published 'When We Meet Again'"
-      },
-      {
-        year: "2026",
-        title: "Working on Soulstone"
-      },
-      {
-        year: "Future",
-        title: "Expanding a Shared Story Universe"
-      }
-    ]
-  },
-
-  writingPhilosophy: {
-    title: "Writing Philosophy",
-    items: [
-      "Characters should feel real.",
-      "Every story should leave an emotion behind.",
-      "World building should have purpose.",
-      "Imagination is limitless.",
-      "Technology and storytelling can inspire each other."
-    ]
-  },
-
-  genres: [
-    "Science Fiction",
-    "Fantasy",
-    "Drama",
-    "Romance",
-    "Adventure",
-    "Psychological Fiction"
-  ],
-
-  futureBooks: {
-    title: "Future Projects",
-    items: [
-      {
-        title: "Soulstone Series",
-        status: "In Progress"
-      },
-      {
-        title: "When We Meet Again - Sequel",
-        status: "Planning"
-      },
-      {
-        title: "Untitled Science Fiction Project",
-        status: "Concept"
-      }
-    ]
-  },
-
-  favoriteAuthors: [
-    "Brandon Sanderson",
-    "Dan Brown",
-    "Andy Weir"
-  ],
-
-  favoriteGenres: [
-    "Science Fiction",
-    "Fantasy",
-    "Mystery",
-    "Adventure",
-    "Drama"
-  ],
 
   timeline: {
     title: "Journey",
-    subtitle: "Every milestone represents a step towards building better products and telling better stories.",
+    subtitle:
+      "Key milestones across software engineering, product learning, and writing.",
     items: [
       {
         year: "2020",
         title: "Started Computer Science",
         category: "Education",
-        description: "Began my Bachelor's degree in Computer Science and developed a strong interest in software engineering.",
-        icon: "GraduationCap"
-      },
-      {
-        year: "2021",
-        title: "Frontend Development Journey",
-        category: "Learning",
-        description: "Started learning HTML, CSS, JavaScript and React.js while building personal projects.",
-        icon: "Code2"
+        description:
+          "Began my Bachelor's degree in Computer Science and focused on software engineering fundamentals.",
+        icon: "GraduationCap",
       },
       {
         year: "2022",
-        title: "Built Real-world Projects",
+        title: "Built Early Web Projects",
         category: "Projects",
-        description: "Developed multiple applications to strengthen frontend development and UI engineering skills.",
-        icon: "Laptop"
+        description:
+          "Developed early React applications including Chicken City and client landing pages.",
+        icon: "Laptop",
       },
       {
         year: "2023",
         title: "Joined Vivant360",
         category: "Career",
-        description: "Started working as a Frontend Developer building enterprise insurance applications using React.js.",
-        icon: "Building2"
+        description:
+          "Started in June 2023 as a Frontend Developer building enterprise applications with React.js and TypeScript.",
+        icon: "Building2",
       },
       {
         year: "2024",
-        title: "Started MBA",
+        title: "Started MBA in Product Management",
         category: "Education",
-        description: "Pursuing MBA in Product Management to strengthen business and product strategy skills.",
-        icon: "Briefcase"
+        description:
+          "Pursuing an MBA in Product Management to align engineering execution with business outcomes.",
+        icon: "Briefcase",
       },
       {
         year: "2025",
         title: "Published First Novel",
         category: "Writing",
-        description: "Published 'When We Meet Again', marking the beginning of my writing journey.",
-        icon: "BookOpen"
+        description:
+          "Published 'When We Meet Again' (106 pages, available on Amazon and Kindle).",
+        icon: "BookOpen",
       },
       {
         year: "2026",
-        title: "Building AI Products",
-        category: "Innovation",
-        description: "Working on AI-powered applications, product ideas and the science fantasy novel 'Soulstone'.",
-        icon: "Bot"
-      }
-    ]
-  },
-
-  careerGoals: {
-    title: "Career Goals",
-    shortTerm: [
-      "Become a Senior Frontend Engineer",
-      "Work with global startups",
-      "Build successful SaaS products",
-      "Expand freelance consulting",
-      "Publish more books"
+        title: "Open-Source Form Engine & AI Workflows",
+        category: "Engineering",
+        description:
+          "Building FormX, SpendWise, AI workflow prototypes, and writing 'Soulstone'.",
+        icon: "Bot",
+      },
     ],
-    longTerm: [
-      "Lead Product Engineering teams",
-      "Launch my own technology company",
-      "Build AI-first products",
-      "Create globally recognized software",
-      "Become a full-time author alongside engineering"
-    ]
   },
 
-  milestones: {
-    title: "Milestones",
-    items: [
+  workProcess: {
+    title: "How I Work",
+    steps: [
       {
-        title: `${currentExperience.displayYears} Experience`,
-        completed: true
+        step: 1,
+        title: "Discovery",
+        description:
+          "Clarify business goals, user workflows, and what actually needs to be built first.",
       },
       {
-        title: "Enterprise Software Development",
-        completed: true
+        step: 2,
+        title: "Planning",
+        description:
+          "Agree on scope, data flow, and technical structure before writing code.",
       },
       {
-        title: "Published Author",
-        completed: true
+        step: 3,
+        title: "Design",
+        description:
+          "Shape clean interfaces and interactive flows around how users work.",
       },
       {
-        title: "20+ Projects",
-        completed: true
+        step: 4,
+        title: "Development",
+        description:
+          "Build maintainable React, TypeScript, API, and AI features in tight milestones.",
       },
       {
-        title: "MBA - Product Management",
-        completed: false
+        step: 5,
+        title: "Testing",
+        description:
+          "Verify responsive mobile behavior, edge cases, and interactive states.",
       },
       {
-        title: "Launch SaaS Product",
-        completed: false
-      }
-    ]
-  },
-
-  currentlyWorkingOn: {
-    title: "Currently Working On",
-    items: [
-      {
-        title: "Soulstone",
-        category: "Novel",
-        progress: 35
+        step: 6,
+        title: "Handoff",
+        description:
+          "Deploy cleanly and hand over documented code your team can own.",
       },
-      {
-        title: "When We Meet Again - Sequel",
-        category: "Novel",
-        progress: 10
-      },
-      {
-        title: "Node Hub",
-        category: "Startup Idea",
-        progress: 20
-      },
-      {
-        title: "Enterprise React Applications",
-        category: "Professional",
-        progress: 100
-      }
-    ]
-  },
-
-  futureVision: {
-    title: "Future Vision",
-    items: [
-      "Build products that impact millions of users.",
-      "Bridge technology with storytelling.",
-      "Create AI-powered developer tools.",
-      "Publish a successful science-fiction series.",
-      "Build a globally recognized personal brand.",
-      "Mentor aspiring developers and creators."
-    ]
+    ],
   },
 
   faq: {
-    title: "Diagnostic Queries",
+    title: "Common Questions",
     subtitle: "Frequently Asked Questions",
     items: [
       {
-        question: "What are your core engineering specialties?",
-        answer: "I specialize in robust full-stack development, leveraging React, TypeScript, Node.js, and custom cloud-native infrastructures. My focus is on high performance, beautiful interactive design, and reliable system architecture.",
-        category: "Technical"
+        question: "What types of freelance projects do you take on?",
+        answer:
+          "I build focused React and Next.js frontends, landing pages, full-stack web apps and internal tools, and scoped AI workflow prototypes. We can start with a single page, feature, or workflow.",
+        category: "Services",
       },
       {
-        question: "How do you merge technical engineering with speculative fiction?",
-        answer: "Storytelling and software architecture share a core foundation: world-building. Designing intricate systems of rules, modules, and relationships in science-fiction aligns perfectly with architecting clean, maintainable, and elegant software applications.",
-        category: "Creative"
+        question: "How do you work with clients or small teams?",
+        answer:
+          "I work directly with founders and agencies to clarify requirements, design the right technical solution, and either build it hands-on or lead delivery across UI, API integrations, and handoff.",
+        category: "Collaboration",
       },
       {
-        question: "How can we initiate a joint project?",
-        answer: "You can use the Ingress Contact Pipeline at the bottom of this page to send a secure brief. I actively review all signals and will coordinate with you in under 24 hours.",
-        category: "Collaboration"
-      }
-    ]
+        question: "Does every project need AI?",
+        answer:
+          "No. AI is one capability when it genuinely improves a workflow. Most projects succeed with clean interfaces, reliable APIs, and clear user flows.",
+        category: "Approach",
+      },
+    ],
   },
 
   contact: {
-    title: "Let's Build Something Amazing",
-    subtitle: "Whether it's a product, a startup idea or a creative collaboration, I'd love to hear from you.",
+    title: "Tell me what you’re building.",
+    subtitle:
+      "Share what you need, your rough timing, and a link to your existing site or design if you have one.",
     email: "sathishsatish2002@gmail.com",
-    phone: "",
     location: "Tirunelveli, Tamil Nadu, India",
-    resume: "/resume.pdf"
+    timezone: "IST (UTC+5:30)",
+    ctaText: "Open Email Draft",
   },
 
   socials: [
     {
       platform: "GitHub",
       username: "Renganathan21",
-      url: "https://github.com/Renganathan21"
+      url: "https://github.com/Renganathan21/",
+      icon: "Github",
     },
     {
       platform: "LinkedIn",
       username: "renga-nathan-a",
-      url: "https://www.linkedin.com/in/renga-nathan-a-596899226/"
-    }
+      url: "https://www.linkedin.com/in/renga-nathan-a-596899226/",
+      icon: "Linkedin",
+    },
   ],
 
-  callToAction: {
-    title: "Let's Turn Ideas Into Reality",
-    description: "From enterprise software to startup ideas and creative storytelling, I'm always excited to collaborate on meaningful projects.",
-    primaryButton: {
-      text: "Start a Conversation",
-      link: "#contact"
-    },
-    secondaryButton: {
-      text: "Explore My Projects",
-      link: "#projects"
-    }
-  },
-
   footer: {
-    brand: "A. Renganathan",
-    tagline: "Engineering Ideas. Designing Experiences. Writing Stories.",
-    description: "Building enterprise software, digital products and stories that inspire.",
+    brand: "Renga Nathan",
+    tagline: "Full-Stack & AI Developer · Product Thinker · Author",
+    description:
+      "Websites, full-stack web apps, and AI-assisted workflows built around how you work.",
     copyright: {
-      text: "© 2026 A. Renganathan. All Rights Reserved.",
-      showCurrentYear: true
+      text: "© 2026 Renga Nathan. All Rights Reserved.",
+      showCurrentYear: true,
     },
     quickLinks: [
-      {
-        title: "Home",
-        href: "#home"
-      },
-      {
-        title: "About",
-        href: "#about"
-      },
-      {
-        title: "Projects",
-        href: "#projects"
-      },
-      {
-        title: "Books",
-        href: "#books"
-      },
-      {
-        title: "Contact",
-        href: "#contact"
-      }
+      { title: "Services", href: "#services" },
+      { title: "Work", href: "#projects" },
+      { title: "About", href: "#about" },
+      { title: "Experience", href: "#experience" },
+      { title: "Books", href: "#books" },
+      { title: "Contact", href: "#contact" },
     ],
-    quote: "Technology builds products. Creativity gives them purpose."
-  }
+    quote: "Understand the problem deeply, simplify complexity, and build something reliable.",
+  },
 };

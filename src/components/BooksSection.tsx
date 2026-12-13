@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { BooksInfo, ThemeConfig } from "../types";
 import { LucideIcon } from "./LucideIcon";
 
@@ -7,197 +7,112 @@ interface BooksSectionProps {
   theme: ThemeConfig;
 }
 
-export const BooksSection: React.FC<BooksSectionProps> = ({ books, theme }) => {
-  const [activeBookIndex, setActiveBookIndex] = useState(0);
-
-  const currentBook = books.items[activeBookIndex] || books.items[0];
-
+export const BooksSection: React.FC<BooksSectionProps> = ({ books }) => {
   return (
-    <section id="books" className="py-24 px-6 relative overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300">
-      {/* Glow */}
-      <div
-        className="absolute w-[450px] h-[450px] blur-[150px] rounded-full pointer-events-none opacity-5"
-        style={{
-          background: `radial-gradient(circle, ${theme.primaryColor} 0%, rgba(0,0,0,0) 70%)`,
-          top: "10%",
-          left: "20%",
-        }}
-      />
-
+    <section
+      id="books"
+      className="py-20 px-6 relative overflow-hidden bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800/80 transition-colors duration-200"
+    >
       <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest text-indigo-600 dark:text-cyan-400 uppercase mb-2 font-bold">
-            <span>// 04</span>
-            <span>{books.title.toUpperCase()}</span>
+        <div className="flex flex-col items-start text-left mb-12">
+          <div className="font-mono text-xs tracking-widest text-violet-700 dark:text-violet-400 uppercase mb-2 font-semibold">
+            {books.title}
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white uppercase font-sans">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 font-sans [text-wrap:balance]">
             {books.subtitle}
           </h2>
-          <div className="h-[2px] w-20 bg-indigo-600 dark:bg-cyan-400 mt-4 rounded-full" />
+          <div className="h-[2px] w-16 bg-violet-700 dark:bg-violet-400 mt-4 rounded-full" />
         </div>
 
-        {/* Bookshelf Deck & Spine layouts */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Side: Dynamic tactile bookshelf list */}
-          <div className="lg:col-span-5 flex flex-col items-stretch space-y-6">
-            <span className="font-mono text-[9px] text-slate-500 font-semibold tracking-wider text-left uppercase">
-              Select Book Volume
-            </span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {books.items.map((book) => (
+            <article
+              key={book.id}
+              className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-zinc-900/60 p-6 flex flex-col justify-between text-left hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-200"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+                  <div className="flex items-center gap-2">
+                    <span className="p-2 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-violet-700 dark:text-violet-400">
+                      <LucideIcon name="BookOpen" size={16} />
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-semibold">
+                      {book.type}
+                    </span>
+                  </div>
 
-            <div className="space-y-4 text-left">
-              {books.items.map((book, idx) => {
-                const isSelected = activeBookIndex === idx;
-                
-                return (
-                  <button
-                    key={book.id}
-                    onClick={() => setActiveBookIndex(idx)}
-                    className={`w-full p-4 rounded-lg text-left border transition-all duration-300 font-mono relative overflow-hidden flex items-center gap-4 cursor-pointer ${
-                      isSelected
-                        ? "border-indigo-600 dark:border-cyan-400/40 bg-indigo-50/80 dark:bg-slate-900 shadow-2xs"
-                        : "border-slate-200 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/10 hover:border-slate-300 dark:hover:border-slate-800"
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold uppercase ${
+                      book.published
+                        ? "bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800"
+                        : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
                     }`}
                   >
-                    {book.cover && (
-                      <div className="w-12 h-16 rounded overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 relative">
-                        <img
-                          src={book.cover}
-                          alt={book.title}
-                          className="w-full h-full object-cover grayscale opacity-80"
-                        />
-                      </div>
-                    )}
-                    
-                    <div className="flex-1 min-w-0">
-                      <div className="flex justify-between items-start mb-1 text-[9px] text-slate-500">
-                        <span>VOLUME 0{idx + 1}</span>
-                        <span className="text-indigo-600 dark:text-cyan-400 font-bold uppercase">{book.status}</span>
-                      </div>
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wide truncate">
-                        {book.title}
-                      </h4>
-                      <p className="text-[10px] text-slate-600 dark:text-slate-400 truncate mt-0.5 font-medium">
-                        {book.type} // {book.genre.join(", ")}
-                      </p>
-                    </div>
-
-                    {isSelected && (
-                      <div className="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-cyan-400 shrink-0" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Side: Deep Book parameters viewer */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-xl border border-slate-200 dark:border-slate-900 bg-slate-50/80 dark:bg-slate-900/10 backdrop-blur-sm text-left relative flex flex-col justify-between min-h-[400px] shadow-sm dark:shadow-none">
-            <div>
-              {/* Genre Status and Date Badges */}
-              <div className="flex flex-wrap justify-between items-center gap-4 border-b border-slate-200 dark:border-slate-900 pb-5 mb-6 font-mono text-[10px] text-slate-500">
-                <div>
-                  GENRES: <span className="text-slate-800 dark:text-slate-200 uppercase font-bold">{currentBook.genre.join(" • ")}</span>
+                    {book.status}
+                  </span>
                 </div>
-                {currentBook.publishYear && (
-                  <div>
-                    PUBLISH YEAR: <span className="text-slate-800 dark:text-slate-200 uppercase font-bold">{currentBook.publishYear}</span>
-                  </div>
-                )}
-              </div>
 
-              {/* Title & Subtitle */}
-              <div className="space-y-2 mb-6">
-                <span className="px-2.5 py-1 rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-900 text-[9px] font-mono text-indigo-700 dark:text-cyan-400 uppercase tracking-widest font-bold shadow-2xs">
-                  {currentBook.type} // {currentBook.status}
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight uppercase pt-3">
-                  {currentBook.title}
+                <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight mb-2">
+                  {book.title}
                 </h3>
-                {currentBook.shortDescription && (
-                  <p className="text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-400 font-medium">
-                    {currentBook.shortDescription}
-                  </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {book.genre.map((g) => (
+                    <span
+                      key={g}
+                      className="px-2 py-0.5 rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 font-mono text-[10px] text-zinc-700 dark:text-zinc-300"
+                    >
+                      {g}
+                    </span>
+                  ))}
+                </div>
+
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+                  {book.description}
+                </p>
+
+                {book.published && (
+                  <div className="text-xs font-mono text-zinc-600 dark:text-zinc-400 space-y-1">
+                    {book.publishYear && <div>Published: {book.publishYear}</div>}
+                    {book.pages && <div>Length: {book.pages} pages</div>}
+                    {book.language && <div>Language: {book.language}</div>}
+                  </div>
+                )}
+
+                {typeof book.progress === "number" && !book.published && (
+                  <div className="mt-4">
+                    <div className="flex justify-between font-mono text-[11px] text-zinc-600 dark:text-zinc-400 mb-1.5">
+                      <span>Draft Progress</span>
+                      <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                        {book.progress}%
+                      </span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                      <div
+                        className="h-full bg-violet-700 dark:bg-violet-400 rounded-full"
+                        style={{ width: `${book.progress}%` }}
+                      />
+                    </div>
+                  </div>
                 )}
               </div>
 
-              {/* Book Summary Description */}
-              <p className="text-slate-700 dark:text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
-                {currentBook.description}
-              </p>
-
-              {/* Book progress bar (for items in progress like Soulstone) */}
-              {currentBook.progress !== undefined && (
-                <div className="p-4 rounded-lg bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-slate-900 mb-6 text-left shadow-2xs">
-                  <div className="flex justify-between items-center font-mono text-[10px] text-slate-600 dark:text-slate-400 mb-2">
-                    <span>MANUSCRIPT DRAFT PROGRESS</span>
-                    <span className="text-indigo-600 dark:text-cyan-400 font-bold">{currentBook.progress}%</span>
-                  </div>
-                  <div className="h-2 w-full bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden relative border border-slate-200 dark:border-slate-800">
-                    <div
-                      className="absolute left-0 top-0 h-full bg-indigo-600 dark:bg-cyan-400 rounded-full"
-                      style={{ width: `${currentBook.progress}%` }}
-                    />
-                  </div>
+              {book.purchaseLinks?.amazon && (
+                <div className="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap gap-3">
+                  <a
+                    href={book.purchaseLinks.amazon}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-50 dark:hover:bg-zinc-200 dark:text-zinc-950 font-mono text-xs font-semibold uppercase transition-colors"
+                  >
+                    <span>Amazon / Kindle</span>
+                    <LucideIcon name="ExternalLink" size={13} />
+                  </a>
                 </div>
               )}
-
-              {/* Stats and Page counts */}
-              <div className="grid grid-cols-2 gap-4 mb-6 font-mono text-xs text-left">
-                {currentBook.pages && (
-                  <div className="p-3 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-900 shadow-2xs">
-                    <span className="text-slate-500 block text-[9px] uppercase mb-1 font-semibold">PAGE COUNT</span>
-                    <span className="text-slate-900 dark:text-slate-200 font-bold">{currentBook.pages} pages</span>
-                  </div>
-                )}
-                {currentBook.language && (
-                  <div className="p-3 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-900 shadow-2xs">
-                    <span className="text-slate-500 block text-[9px] uppercase mb-1 font-semibold">LANGUAGE</span>
-                    <span className="text-slate-900 dark:text-slate-200 font-bold">{currentBook.language}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Bottom Actions and purchasing links */}
-            {currentBook.purchaseLinks && (currentBook.purchaseLinks.amazon || currentBook.purchaseLinks.kindle || currentBook.purchaseLinks.paperback) && (
-              <div className="mt-8 pt-5 border-t border-slate-200 dark:border-slate-900/60 flex flex-wrap justify-between items-center gap-4">
-                <span className="font-mono text-[9px] text-slate-500 uppercase font-semibold">
-                  ACQUIRE COPIES
-                </span>
-                <div className="flex flex-wrap gap-2 text-xs font-mono">
-                  {currentBook.purchaseLinks.amazon && (
-                    <a
-                      href={currentBook.purchaseLinks.amazon}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs font-semibold"
-                    >
-                      <LucideIcon name="BookOpen" size={11} className="text-indigo-600 dark:text-cyan-400" />
-                      <span>AMAZON</span>
-                    </a>
-                  )}
-                  {currentBook.purchaseLinks.kindle && (
-                    <a
-                      href={currentBook.purchaseLinks.kindle}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs font-semibold"
-                    >
-                      <LucideIcon name="Tablet" size={11} className="text-indigo-600 dark:text-cyan-400" />
-                      <span>KINDLE</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            )}
-
-          </div>
-
+            </article>
+          ))}
         </div>
-
       </div>
     </section>
   );
